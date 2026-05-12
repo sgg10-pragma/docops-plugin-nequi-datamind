@@ -1,0 +1,28 @@
+# 🏛️ Inventario de Modelos - Tribu {{ tribe_name | default('Core', true) | title }}
+
+**Célula:** {{ cell_name | default('Data Mind', true) }}
+
+**Propósito:** {{ purpose | default('Esta página reúne el inventario oficial de los modelos desarrollados y administrados por nuestra célula para garantizar la trazabilidad y el gobierno de datos en la Tribu Core.', true) }}
+
+---
+
+### 📑 Tabla de Referencia
+
+| Índice | Nombre | Estado | Plataforma | Descripción | Frecuencia | Fecha de Ejecución | Hora | ServiceID | Link Documentación |
+|:---:|:---|:---:|:---:|:---|:---:|:---:|:---:|:---:|:---|
+| 0 | nombre del producto de datos, Ejemplo:<br> **modelo de comisiones** | Estado del modelo, Ejemplo:<br> `🟢Activo`- `🔴Detenido`<br> - ` 🟤Deprecado`| Nombre de la plataforma en la que se encuentra desplegado, Ejemplo:<br> **MESH** | Descripción Precisa del problema e información que genera el modelo, Ejemplo:<br> Modelo que calcula las comisiones generadas por cada transacción realizada por un usuario en la aplicación | Frecuencia de ejecución, Ejemplo:<br>   **Mensual** -**Semanal** -**Diario** - **A Demanda** | Fecha en la que se ejecuta el dag (si aplica), Ejemplo: **01 cada mes**| Hora UTC en la que se ejecuta el dag, Ejemplo:<br> **02:00 AM** | Service ID del producto de datos, Ejemplo:<br> `COD01` | Link hacia la documentación dentro de la wiki, Ejemplo:<br> [Ver Documentación]() |
+
+---
+
+### 📋 Inventario:
+
+<!-- managed:inventory:start format=table -->
+| Índice | Nombre | Estado | Plataforma | Descripción | Frecuencia | Fecha de Ejecución | Hora | ServiceID | Link Documentación |
+|:---:|:---|:---:|:---:|:---|:---:|:---:|:---:|:---:|:---|{% if inventory_rows %}{% for row in inventory_rows %}
+| {{ loop.index }} | {{ row.name }} | {{ row.status }} | {{ row.platform }} | {{ row.description }} | {{ row.frequency }} | {{ row.execution_date }} | {{ row.execution_time }} | {{ row.service_id }} | {{ row.documentation_cell }} |
+{% endfor %}{% else %}
+|  |  |  |  |  |  |  |  |  |  |
+{% endif %}
+<!-- managed:inventory:end -->
+
+**Nota de Gobierno:** Cualquier modificación en la frecuencia o la plataforma de estos modelos debe ser actualizada en este inventario.

@@ -15,14 +15,14 @@ Esto permite razonar mejor sobre qué parte valida, cuál transforma y cuál dec
 
 ## Mapa de capas
 
-### `src/nequi_datamind/models/`
+### `src/data_products/models/`
 
 Define los contratos tipados del dominio.
 
 Incluye:
 
 - comandos: `CreateTribeCommand`, `CreateDpCommand`, `UpdateDpCommand`
-- configuración: `NequiDataMindConfig`, `NequiDataMindInput`
+- configuración: `DataProductsConfig`, `DataProductsInput`
 - contenido: `InventoryRow`, `DataProductInfo`, `DataProductOutput`, `DataProductDagRow`, `DataProductAdditionalInfo`
 - patches: `DataProductPagePatch` y sus subtipos
 - documentos parseados: `TribePageDocument`, `DataProductPageDocument`
@@ -38,7 +38,7 @@ No hace:
 - rendering
 - planificación de operaciones
 
-### `src/nequi_datamind/parser/`
+### `src/data_products/parser/`
 
 Contiene el conocimiento de Markdown y bloques managed.
 
@@ -62,7 +62,7 @@ No hace:
 - decidir qué `ChangeSet` se devuelve
 - subir assets
 
-### `src/nequi_datamind/rendering.py`
+### `src/data_products/rendering.py`
 
 Renderiza páginas nuevas a partir de templates Jinja y modelos ya validados.
 
@@ -71,13 +71,13 @@ Responsabilidad:
 - cargar templates desde resources
 - renderizar la página inicial de tribu o Data Product
 
-### `src/nequi_datamind/plugin/`
+### `src/data_products/plugin/`
 
 Es la capa de planificación de DocOps.
 
 Submódulos relevantes:
 
-- `entrypoint.py`: clase pública `NequiDataMindPlugin`
+- `entrypoint.py`: clase pública `DataProductsPlugin`
 - `plans/`: un plan por comando
 - `helpers/`: validación, links, assets y actualización de managed blocks
 
@@ -88,7 +88,7 @@ Responsabilidad:
 - seleccionar el plan correcto según `command.type`
 - producir `ChangeSet`
 
-### `src/nequi_datamind/resources/`
+### `src/data_products/resources/`
 
 Incluye los recursos empaquetados del plugin.
 
@@ -112,9 +112,9 @@ La suite prueba la arquitectura por capas:
 
 El flujo general de una ejecución es:
 
-1. el host carga el plugin `nequi.datamind`
+1. el host carga el plugin `data.products`
 2. el host entrega `plugin_config` e `input_data`
-3. `NequiDataMindPlugin` valida ambos payloads
+3. `DataProductsPlugin` valida ambos payloads
 4. el plugin usa `command.type` para resolver el plan adecuado
 5. el plan inspecciona documentos/referencias del contexto
 6. el plan usa parser, rendering y helpers para construir operaciones

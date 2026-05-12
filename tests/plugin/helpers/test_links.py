@@ -1,4 +1,4 @@
-from nequi_datamind.plugin.helpers.links import (
+from data_products.plugin.helpers.links import (
     derive_child_path,
     replace_page_path,
     resolve_documentation_target,
@@ -16,7 +16,9 @@ def test_replace_page_path_preserves_other_query_parameters() -> None:
     assert "pagePath=/Core/modelo%20de%20comisiones" in updated
 
 
-def test_derive_child_path_returns_none_when_parent_path_missing(ref, tribe_doc) -> None:
+def test_derive_child_path_returns_none_when_parent_path_missing(
+    ref, tribe_doc
+) -> None:
     missing_path_doc = tribe_doc.model_copy(
         update={"ref": ref("/").model_copy(update={"locator": {}})}
     )
@@ -55,11 +57,15 @@ def test_resolve_documentation_target_uses_remote_url_by_default(tribe_doc) -> N
 
     assert target is not None
     assert "pagePath=/Core/modelo%20de%20comisiones" in target
-    assert [note.code for note in notes] == ["documentation_link_derived_from_remote_url"]
+    assert [note.code for note in notes] == [
+        "documentation_link_derived_from_remote_url"
+    ]
     assert warnings == []
 
 
-def test_resolve_documentation_target_warns_when_parent_path_missing(tribe_doc, ref) -> None:
+def test_resolve_documentation_target_warns_when_parent_path_missing(
+    tribe_doc, ref
+) -> None:
     pathless_doc = tribe_doc.model_copy(
         update={"ref": ref("/").model_copy(update={"locator": {}})}
     )

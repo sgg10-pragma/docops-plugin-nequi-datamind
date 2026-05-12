@@ -1,16 +1,16 @@
 from docops_sdk.domain import ChangeSet, CreateChildDocumentOperation
 
-from nequi_datamind.models import NequiDataMindConfig, NequiDataMindInput
+from data_products.models import DataProductsConfig, DataProductsInput
 
 
 def test_plugin_manifest_is_pinned_to_current_api(plugin) -> None:
-    assert plugin.manifest.plugin_id == "nequi.datamind"
+    assert plugin.manifest.plugin_id == "data.products"
     assert plugin.manifest.plugin_api_version is not None
 
 
 def test_plugin_exposes_config_and_input_models(plugin) -> None:
-    assert plugin.get_config_model() is NequiDataMindConfig
-    assert plugin.get_input_model() is NequiDataMindInput
+    assert plugin.get_config_model() is DataProductsConfig
+    assert plugin.get_input_model() is DataProductsInput
 
 
 def test_required_ref_aliases_validates_and_delegates(plugin, make_dp_page) -> None:

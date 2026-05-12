@@ -1,7 +1,11 @@
-from docops_sdk.domain import CreateChildDocumentOperation, PutAssetOperation, UpdateDocumentOperation
+from docops_sdk.domain import (
+    CreateChildDocumentOperation,
+    PutAssetOperation,
+    UpdateDocumentOperation,
+)
 
-from nequi_datamind.models import CreateDpCommand, NequiDataMindConfig
-from nequi_datamind.plugin.plans import create_dp
+from data_products.models import CreateDpCommand, DataProductsConfig
+from data_products.plugin.plans import create_dp
 
 
 def test_create_dp_creates_child_page_uploads_assets_and_updates_inventory(
@@ -24,7 +28,7 @@ def test_create_dp_creates_child_page_uploads_assets_and_updates_inventory(
 
     changeset = create_dp.build_changeset(
         ctx,
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         command,
         resources=resources,
         manifest=plugin.manifest,
@@ -35,7 +39,9 @@ def test_create_dp_creates_child_page_uploads_assets_and_updates_inventory(
     assert changeset.operations[0].asset_key == "arch_diagram"
     assert isinstance(changeset.operations[1], PutAssetOperation)
     assert changeset.operations[1].asset_key == "main-flow"
-    assert any(isinstance(op, CreateChildDocumentOperation) for op in changeset.operations)
+    assert any(
+        isinstance(op, CreateChildDocumentOperation) for op in changeset.operations
+    )
     update_operation = next(
         op for op in changeset.operations if isinstance(op, UpdateDocumentOperation)
     )
@@ -52,7 +58,9 @@ def test_create_dp_returns_partial_plan_when_inventory_block_is_missing_in_stric
 ) -> None:
     ctx = execution_context(
         documents={
-            "tribe_page": tribe_doc.model_copy(update={"content": "# Core\nNo inventory."})
+            "tribe_page": tribe_doc.model_copy(
+                update={"content": "# Core\nNo inventory."}
+            )
         },
         refs={"tribe_page": tribe_doc.ref},
     )
@@ -65,14 +73,16 @@ def test_create_dp_returns_partial_plan_when_inventory_block_is_missing_in_stric
 
     changeset = create_dp.build_changeset(
         ctx,
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         command,
         resources=resources,
         manifest=plugin.manifest,
     )
 
     assert len(changeset.operations) == 3
-    assert [warning.code for warning in changeset.warnings] == ["missing_inventory_block"]
+    assert [warning.code for warning in changeset.warnings] == [
+        "missing_inventory_block"
+    ]
 
 
 def test_create_dp_blocks_when_additional_info_references_missing_asset(
@@ -105,7 +115,7 @@ def test_create_dp_blocks_when_additional_info_references_missing_asset(
 
     changeset = create_dp.build_changeset(
         ctx,
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         command,
         resources=resources,
         manifest=plugin.manifest,

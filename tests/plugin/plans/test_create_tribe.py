@@ -1,7 +1,7 @@
 from docops_sdk.domain import CreateChildDocumentOperation
 
-from nequi_datamind.models import CreateTribeCommand, NequiDataMindConfig
-from nequi_datamind.plugin.plans import create_tribe
+from data_products.models import CreateTribeCommand, DataProductsConfig
+from data_products.plugin.plans import create_tribe
 
 
 def test_create_tribe_builds_child_page_and_inventory_note(
@@ -16,7 +16,7 @@ def test_create_tribe_builds_child_page_and_inventory_note(
 
     changeset = create_tribe.build_changeset(
         ctx,
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         command,
         resources=resources,
         manifest=plugin.manifest,
@@ -35,7 +35,7 @@ def test_create_tribe_returns_warning_when_parent_alias_is_missing(
 ) -> None:
     changeset = create_tribe.build_changeset(
         execution_context(),
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         CreateTribeCommand(tribe_name="Core"),
         resources=resources,
         manifest=plugin.manifest,

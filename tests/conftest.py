@@ -11,7 +11,7 @@ SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from nequi_datamind.models import (  # noqa: E402
+from data_products.models import (  # noqa: E402
     CreateTribeCommand,
     DataProductAdditionalInfo,
     DataProductDagRow,
@@ -21,9 +21,12 @@ from nequi_datamind.models import (  # noqa: E402
     InventoryRow,
     MarkdownLink,
 )
-from nequi_datamind.plugin import NequiDataMindPlugin  # noqa: E402
-from nequi_datamind.rendering import render_new_dp_page, render_new_tribe_page  # noqa: E402
-from nequi_datamind.utils import PackageResourceProvider  # noqa: E402
+from data_products.plugin import DataProductsPlugin  # noqa: E402
+from data_products.rendering import (
+    render_new_dp_page,
+    render_new_tribe_page,
+)  # noqa: E402
+from data_products.utils import PackageResourceProvider  # noqa: E402
 from docops_sdk.domain import (  # noqa: E402
     AssetDefinition,
     Document,
@@ -36,12 +39,12 @@ from docops_sdk.domain import (  # noqa: E402
 
 @pytest.fixture
 def resources() -> PackageResourceProvider:
-    return PackageResourceProvider("nequi_datamind")
+    return PackageResourceProvider("data_products")
 
 
 @pytest.fixture
-def plugin(resources: PackageResourceProvider) -> NequiDataMindPlugin:
-    return NequiDataMindPlugin(resources)
+def plugin(resources: PackageResourceProvider) -> DataProductsPlugin:
+    return DataProductsPlugin(resources)
 
 
 @pytest.fixture
@@ -79,7 +82,7 @@ def make_dp_page(asset_definition):
         page = DataProductPageCreate(
             name="modelo de comisiones",
             service_id="NE001",
-            github_link="https://github.com/nequi/modelo-comisiones",
+            github_link="https://github.com/<user|company>/modelo-comisiones",
             info=DataProductInfo(
                 description="Calcula las comisiones generadas por transaccion.",
                 frequency="Diario",
@@ -155,18 +158,20 @@ def tribe_command() -> CreateTribeCommand:
 
 
 @pytest.fixture
-def tribe_doc(resources: PackageResourceProvider, tribe_command: CreateTribeCommand, ref):
+def tribe_doc(
+    resources: PackageResourceProvider, tribe_command: CreateTribeCommand, ref
+):
     return Document(
         ref=ref("/Core"),
         title="Core",
         content=render_new_tribe_page(
             resources,
-            "resources/templates/datamind-new-tribe-page.jinja",
+            "resources/templates/dataproducts-new-tribe-page.jinja",
             tribe_command,
         ),
         version=DocumentVersion(etag='"v1"'),
         metadata={
-            "remote_url": "https://dev.azure.com/nequi/core/_wiki/wikis/wiki?pagePath=/Core"
+            "remote_url": "https://dev.azure.com/<user|company>/core/_wiki/wikis/wiki?pagePath=/Core"
         },
     )
 
@@ -183,7 +188,7 @@ def dp_doc(resources: PackageResourceProvider, dp_page: DataProductPageCreate, r
         title="modelo de comisiones",
         content=render_new_dp_page(
             resources,
-            "resources/templates/datamind-new-dp-page.jinja",
+            "resources/templates/dataproducts-new-dp-page.jinja",
             dp_page,
         ),
         version=DocumentVersion(etag='"v1"'),

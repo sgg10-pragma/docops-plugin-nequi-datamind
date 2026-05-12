@@ -1,5 +1,5 @@
-from nequi_datamind.models import MarkdownLink
-from nequi_datamind.parser.markdown import (
+from data_products.models import MarkdownLink
+from data_products.parser.markdown import (
     _normalize_header,
     parse_markdown_link,
     parse_markdown_table,
@@ -22,11 +22,7 @@ def test_render_markdown_link_handles_none() -> None:
 
 
 def test_parse_markdown_table_normalizes_headers() -> None:
-    table = (
-        "| Índice | Descripción |\n"
-        "| --- | --- |\n"
-        "| 1 | Comisiones |"
-    )
+    table = "| Índice | Descripción |\n" "| --- | --- |\n" "| 1 | Comisiones |"
 
     assert parse_markdown_table(table) == [{"Indice": "1", "Descripcion": "Comisiones"}]
 

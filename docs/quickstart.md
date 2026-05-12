@@ -14,14 +14,14 @@ El paquete registra este plugin para DocOps:
 
 ```toml
 [project.entry-points."docops.plugins"]
-"nequi.datamind" = "nequi_datamind:NequiDataMindPlugin"
+"data.products" = "data_products:DataProductsPlugin"
 ```
 
-La clase pública expuesta es `NequiDataMindPlugin`.
+La clase pública expuesta es `DataProductsPlugin`.
 
 ## 3. Conocer la configuración por defecto
 
-La configuración mínima puede ser vacía porque `NequiDataMindConfig` ya define defaults razonables.
+La configuración mínima puede ser vacía porque `DataProductsConfig` ya define defaults razonables.
 
 Ejemplo:
 
@@ -56,7 +56,7 @@ Qué produce:
 
 Ejemplo completo:
 
-- [`../src/nequi_datamind/resources/examples/create_tribe_input.yaml`](../src/nequi_datamind/resources/examples/create_tribe_input.yaml)
+- [`../src/data_products/resources/examples/create_tribe_input.yaml`](../src/data_products/resources/examples/create_tribe_input.yaml)
 
 ## 5. Crear una página de Data Product
 
@@ -71,7 +71,7 @@ command:
   page:
     name: modelo de comisiones
     service_id: NE001
-    github_link: https://github.com/nequi/modelo-comisiones
+    github_link: https://github.com/<user|company>/modelo-comisiones
     info:
       description: Modelo que calcula comisiones.
       frequency: Diario
@@ -97,7 +97,7 @@ Qué produce:
 
 Ejemplo completo:
 
-- [`../src/nequi_datamind/resources/examples/create_dp_input.yaml`](../src/nequi_datamind/resources/examples/create_dp_input.yaml)
+- [`../src/data_products/resources/examples/create_dp_input.yaml`](../src/data_products/resources/examples/create_dp_input.yaml)
 
 ## 6. Actualizar una página de Data Product
 
@@ -122,7 +122,7 @@ Qué puede actualizar:
 
 Ejemplo completo:
 
-- [`../src/nequi_datamind/resources/examples/update_dp_input.yaml`](../src/nequi_datamind/resources/examples/update_dp_input.yaml)
+- [`../src/data_products/resources/examples/update_dp_input.yaml`](../src/data_products/resources/examples/update_dp_input.yaml)
 
 ## 7. Usar imágenes dentro de `additional_info`
 

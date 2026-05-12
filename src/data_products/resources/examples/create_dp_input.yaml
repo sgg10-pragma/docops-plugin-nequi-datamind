@@ -1,0 +1,75 @@
+command:
+  type: create_dp
+  tribe_page_alias: core_tribe
+  status: "🟢Activo"
+  platform: MESH
+  child_title: Modelo de Comisiones
+  link_strategy: parent_remote_url
+  page:
+    name: modelo de comisiones
+    service_id: NE001
+    github_link: https://github.com/<user|company>/modelo-comisiones
+    info:
+      description: >-
+        Modelo que calcula las comisiones generadas por cada transaccion
+        realizada por un usuario en la aplicacion.
+      frequency: Diario
+      execution_date: Todos los dias
+      execution_time: 02:00 AM
+      sources:
+        - mesh.transactions
+        - mesh.accounts
+      components:
+        - dag_commissions
+        - spark_commissions_job
+      developer: Data Mind
+    additional_info:
+      markdown_content: |-
+        ## Notas operativas
+        - Ejecuta validaciones de calidad antes de publicar.
+        - Revisar dependencias externas en cierres de mes.
+
+        ## Evidencias visuales
+        ![Flujo principal](asset://main-flow)
+
+        <img src="asset://quality-checks" alt="Panel de validaciones" />
+
+        ## Referencia cruzada
+        ![Arquitectura de referencia](asset://arch_diagram)
+      assets:
+        main-flow:
+          source:
+            kind: local_file
+            path: ./trusted-assets/modelo-comisiones-main-flow.png
+            relative_to: input_dir
+          media_type: image/png
+        quality-checks:
+          source:
+            kind: local_file
+            path: ./trusted-assets/modelo-comisiones-quality-checks.png
+            relative_to: input_dir
+          media_type: image/png
+    outputs:
+      - domain: finance
+        subdomain: commissions
+        schema: curated
+        table_name: commissions_daily
+        description: Tabla diaria con las comisiones calculadas.
+        partitioning: execution_date
+      - domain: finance
+        subdomain: commissions
+        schema: analytics
+        table_name: commissions_monthly
+        description: Tabla mensual agregada para analitica y reportería.
+        partitioning: month_id
+    dags:
+      - name: dag_commissions
+        documentation_link: https://airflow.example.test/dags/dag_commissions/docs
+        lifespan_link: https://airflow.example.test/dags/dag_commissions/lifecycle
+    assets:
+      arch_diagram:
+        source:
+          kind: local_file
+          path: ./trusted-assets/modelo-comisiones-arquitectura.png
+          relative_to: input_dir
+        media_type: image/png

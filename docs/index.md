@@ -58,6 +58,6 @@ Esta documentación está dividida en dos niveles:
 
 ## Ejemplos reales del paquete
 
-- [`../src/nequi_datamind/resources/examples/create_tribe_input.yaml`](../src/nequi_datamind/resources/examples/create_tribe_input.yaml)
-- [`../src/nequi_datamind/resources/examples/create_dp_input.yaml`](../src/nequi_datamind/resources/examples/create_dp_input.yaml)
-- [`../src/nequi_datamind/resources/examples/update_dp_input.yaml`](../src/nequi_datamind/resources/examples/update_dp_input.yaml)
+- [`../src/data_products/resources/examples/create_tribe_input.yaml`](../src/data_products/resources/examples/create_tribe_input.yaml)
+- [`../src/data_products/resources/examples/create_dp_input.yaml`](../src/data_products/resources/examples/create_dp_input.yaml)
+- [`../src/data_products/resources/examples/update_dp_input.yaml`](../src/data_products/resources/examples/update_dp_input.yaml)

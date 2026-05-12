@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from nequi_datamind.models import (
+from data_products.models import (
     DataProductAdditionalInfo,
     DataProductInfo,
     DataProductOutput,
@@ -33,7 +33,7 @@ def test_page_create_allows_optional_additional_info_and_assets() -> None:
     page = DataProductPageCreate(
         name="modelo de comisiones",
         service_id="NE001",
-        github_link="https://github.com/nequi/modelo-comisiones",
+        github_link="https://github.com/<user|company>/modelo-comisiones",
         info=DataProductInfo(
             description="Calcula comisiones.",
             frequency="Diario",

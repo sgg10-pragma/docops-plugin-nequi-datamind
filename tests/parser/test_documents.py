@@ -1,4 +1,4 @@
-from nequi_datamind.parser.documents import parse_dp_page, parse_tribe_page
+from data_products.parser.documents import parse_dp_page, parse_tribe_page
 
 
 def test_parse_tribe_page_extracts_inventory_and_heading_fields(tribe_doc) -> None:
@@ -17,7 +17,7 @@ def test_parse_dp_page_extracts_sections_and_blocks(dp_doc) -> None:
 
     assert page.name == "Modelo De Comisiones"
     assert page.service_id == "NE001"
-    assert page.github_link == "https://github.com/nequi/modelo-comisiones"
+    assert page.github_link == "https://github.com/<user|company>/modelo-comisiones"
     assert page.info is not None
     assert page.info.frequency == "Diario"
     assert page.additional_info is not None

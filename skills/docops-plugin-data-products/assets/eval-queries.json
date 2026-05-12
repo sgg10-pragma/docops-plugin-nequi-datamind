@@ -1,0 +1,70 @@
+[
+  {
+    "query": "Escanea el proyecto actual y crea el DP correspondiente en DocOps",
+    "should_trigger": true
+  },
+  {
+    "query": "Ayúdame a construir el input YAML correcto para create_dp usando este repo",
+    "should_trigger": true
+  },
+  {
+    "query": "Necesito actualizar la documentación de un Data Product existente según los cambios del repositorio",
+    "should_trigger": true
+  },
+  {
+    "query": "Ayúdame con la configuración del plugin data.products",
+    "should_trigger": true
+  },
+  {
+    "query": "Explícame el warning missing_dp_architecture_asset y cómo corregirlo",
+    "should_trigger": true
+  },
+  {
+    "query": "Genera un update_dp más exacto leyendo primero la página actual",
+    "should_trigger": true
+  },
+  {
+    "query": "Lee la página actual del DP y arma un update_dp mínimo con solo los cambios reales",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero usar imágenes dentro de additional_info y necesito el payload correcto",
+    "should_trigger": true
+  },
+  {
+    "query": "Quiero crear la página de tribu nueva para Data Mind",
+    "should_trigger": true
+  },
+  {
+    "query": "Read the current page with docops docs get and run the host in apply mode",
+    "should_trigger": false
+  },
+  {
+    "query": "Configura el provider de Azure DevOps para docops",
+    "should_trigger": false
+  },
+  {
+    "query": "Quiero actualizar un DP usando dp_page_path y replace en outputs",
+    "should_trigger": true
+  },
+  {
+    "query": "Ayúdame a diseñar el contrato AssetRef del SDK",
+    "should_trigger": false
+  },
+  {
+    "query": "Quiero escribir un provider nuevo para docops-sdk",
+    "should_trigger": false
+  },
+  {
+    "query": "Muéstrame qué plugins y providers tengo instalados en docops",
+    "should_trigger": false
+  },
+  {
+    "query": "Haz un code review del host docops y su CLI",
+    "should_trigger": false
+  },
+  {
+    "query": "Corre docops docs get y luego docops run por mí",
+    "should_trigger": false
+  }
+]

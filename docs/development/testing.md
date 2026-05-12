@@ -97,7 +97,7 @@ Ejemplos:
 
 Ejemplo:
 
-- `NequiDataMindPlugin.plan(...)`
+- `DataProductsPlugin.plan(...)`
 
 ## Qué validar cuando hagas cambios
 

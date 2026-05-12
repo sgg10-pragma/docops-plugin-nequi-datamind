@@ -1,7 +1,7 @@
-# Skill Registry — docops-plugin-nequi-datamind
+# Skill Registry — docops-plugin-data-products
 
 Generated: 2026-05-11
-Project: docops-plugin-nequi-datamind
+Project: docops-plugin-data-products
 
 ## Trigger Table
 
@@ -16,7 +16,7 @@ Project: docops-plugin-nequi-datamind
 | judgment day, dual review, adversarial review, juzgar | judgment-day | ~/.claude/skills/judgment-day/SKILL.md |
 | new skills, agent instructions, documenting AI usage patterns | skill-creator | ~/.claude/skills/skill-creator/SKILL.md |
 | implementation, commit splitting, chained PRs, or keeping tests and docs with code | work-unit-commits | ~/.claude/skills/work-unit-commits/SKILL.md |
-| working on nequi.datamind DocOps plugin — configure plugin, build YAML, scan project, inspect pages | docops-plugin-nequi-datamind | skills/docops-plugin-nequi-datamind/SKILL.md |
+| working on data.products DocOps plugin — configure plugin, build YAML, scan project, inspect pages | docops-plugin-data-products | skills/docops-plugin-data-products/SKILL.md |
 
 ## Compact Rules
 
@@ -84,7 +84,7 @@ Project: docops-plugin-nequi-datamind
 - A reviewer should understand why each commit exists from its diff and message.
 - For chained PRs: one work unit per PR, target ≤400 changed lines per PR.
 
-### docops-plugin-nequi-datamind
+### docops-plugin-data-products
 - Use exactly one of: `create_tribe`, `create_dp`, `update_dp` — no invented command types.
 - Do not add undeclared YAML fields; inputs are strict (Pydantic rejects unknown fields).
 - Use `schema` for outputs, not `schema_name` — this is an alias, not a bug.

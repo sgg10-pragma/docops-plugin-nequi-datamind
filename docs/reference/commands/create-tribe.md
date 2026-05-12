@@ -62,13 +62,13 @@ Puede incluir la note:
 
 La página usa el template:
 
-- `resources/templates/datamind-new-tribe-page.jinja`
+- `resources/templates/dataproducts-new-tribe-page.jinja`
 
 Y siempre deja un bloque managed `inventory` listo para futuras actualizaciones desde `create_dp`.
 
 ## Ejemplo real
 
-- [`../../../src/nequi_datamind/resources/examples/create_tribe_input.yaml`](../../../src/nequi_datamind/resources/examples/create_tribe_input.yaml)
+- [`../../../src/data_products/resources/examples/create_tribe_input.yaml`](../../../src/data_products/resources/examples/create_tribe_input.yaml)
 
 ## Casos importantes
 

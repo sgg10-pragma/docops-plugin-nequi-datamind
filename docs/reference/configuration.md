@@ -1,6 +1,6 @@
 # Configuración
 
-La configuración del plugin está definida por `NequiDataMindConfig`.
+La configuración del plugin está definida por `DataProductsConfig`.
 
 ## Filosofía
 
@@ -10,8 +10,8 @@ La mayoría de campos tienen defaults útiles. Eso permite arrancar con configur
 
 | Campo | Tipo | Default | Impacto |
 |---|---|---|---|
-| `tribe_template_path` | `str` | `resources/templates/datamind-new-tribe-page.jinja` | Template usado para `create_tribe` |
-| `dp_template_path` | `str` | `resources/templates/datamind-new-dp-page.jinja` | Template usado para `create_dp` |
+| `tribe_template_path` | `str` | `resources/templates/dataproducts-new-tribe-page.jinja` | Template usado para `create_tribe` |
+| `dp_template_path` | `str` | `resources/templates/dataproducts-new-dp-page.jinja` | Template usado para `create_dp` |
 | `inventory_block_name` | `str` | `inventory` | Nombre del bloque managed de inventario |
 | `dp_info_block_name` | `str` | `dp-info` | Nombre del bloque principal de info |
 | `dp_outputs_block_name` | `str` | `dp-outputs` | Nombre del bloque de outputs |
@@ -74,8 +74,8 @@ plugin_config: {}
 
 ```yaml
 plugin_config:
-  tribe_template_path: resources/templates/datamind-new-tribe-page.jinja
-  dp_template_path: resources/templates/datamind-new-dp-page.jinja
+  tribe_template_path: resources/templates/dataproducts-new-tribe-page.jinja
+  dp_template_path: resources/templates/dataproducts-new-dp-page.jinja
   inventory_block_name: inventory
   dp_info_block_name: dp-info
   dp_outputs_block_name: dp-outputs

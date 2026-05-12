@@ -1,5 +1,5 @@
-from nequi_datamind.models import CreateDpCommand, NequiDataMindConfig, UpdateDpCommand
-from nequi_datamind.plugin.helpers.assets import (
+from data_products.models import CreateDpCommand, DataProductsConfig, UpdateDpCommand
+from data_products.plugin.helpers.assets import (
     extract_asset_image_keys,
     plan_additional_info_asset_operations,
     resolve_create_dp_architecture_asset,
@@ -24,7 +24,9 @@ def test_extract_asset_image_keys_ignores_code_and_non_images() -> None:
     assert extract_asset_image_keys(markdown) == {"main-flow", "quality-chart"}
 
 
-def test_plan_additional_info_assets_uploads_only_referenced_keys(asset_definition) -> None:
+def test_plan_additional_info_assets_uploads_only_referenced_keys(
+    asset_definition,
+) -> None:
     plan = plan_additional_info_asset_operations(
         "![Main Flow](asset://main-flow)",
         {
@@ -41,7 +43,9 @@ def test_plan_additional_info_assets_uploads_only_referenced_keys(asset_definiti
     ]
 
 
-def test_plan_additional_info_assets_reports_invalid_and_missing_refs(asset_definition) -> None:
+def test_plan_additional_info_assets_reports_invalid_and_missing_refs(
+    asset_definition,
+) -> None:
     plan = plan_additional_info_asset_operations(
         """
 ![Missing](asset://missing-key)
@@ -77,7 +81,7 @@ def test_resolve_create_dp_architecture_asset_prefers_command_asset(
     make_dp_page,
     asset_definition,
 ) -> None:
-    config = NequiDataMindConfig(
+    config = DataProductsConfig(
         default_dp_assets={
             "arch_diagram": {
                 "source": {
@@ -106,9 +110,7 @@ def test_resolve_create_dp_architecture_asset_prefers_command_asset(
 def test_resolve_update_dp_architecture_asset_reads_patch(asset_definition) -> None:
     command = UpdateDpCommand(
         dp_page_alias="dp_page",
-        patch={
-            "assets": {"arch_diagram": asset_definition("./assets/updated.png")}
-        },
+        patch={"assets": {"arch_diagram": asset_definition("./assets/updated.png")}},
     )
 
     asset = resolve_update_dp_architecture_asset(command)

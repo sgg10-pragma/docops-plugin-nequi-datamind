@@ -1,7 +1,11 @@
 import pytest
 from pydantic import ValidationError
 
-from nequi_datamind.models import DEFAULT_PURPOSE, NequiDataMindConfig, NequiDataMindInput
+from data_products.models import (
+    DEFAULT_PURPOSE,
+    DataProductsConfig,
+    DataProductsInput,
+)
 
 
 @pytest.mark.parametrize(
@@ -38,13 +42,13 @@ def test_input_discriminates_supported_command_types(
             }
         }
 
-    validated = NequiDataMindInput.model_validate(payload)
+    validated = DataProductsInput.model_validate(payload)
 
     assert validated.command.type == expected_type
 
 
 def test_create_tribe_uses_default_purpose() -> None:
-    validated = NequiDataMindInput.model_validate(
+    validated = DataProductsInput.model_validate(
         {"command": {"type": "create_tribe", "tribe_name": "Core"}}
     )
 
@@ -52,10 +56,10 @@ def test_create_tribe_uses_default_purpose() -> None:
 
 
 def test_config_defaults_expose_expected_templates_and_block_names() -> None:
-    config = NequiDataMindConfig()
+    config = DataProductsConfig()
 
-    assert config.tribe_template_path.endswith("datamind-new-tribe-page.jinja")
-    assert config.dp_template_path.endswith("datamind-new-dp-page.jinja")
+    assert config.tribe_template_path.endswith("dataproducts-new-tribe-page.jinja")
+    assert config.dp_template_path.endswith("dataproducts-new-dp-page.jinja")
     assert config.inventory_block_name == "inventory"
     assert config.dp_info_block_name == "dp-info"
     assert config.dp_additional_info_block_name == "dp-additional-info"
@@ -65,4 +69,4 @@ def test_config_defaults_expose_expected_templates_and_block_names() -> None:
 
 def test_config_rejects_unknown_fields() -> None:
     with pytest.raises(ValidationError):
-        NequiDataMindConfig.model_validate({"unknown": "value"})
+        DataProductsConfig.model_validate({"unknown": "value"})
