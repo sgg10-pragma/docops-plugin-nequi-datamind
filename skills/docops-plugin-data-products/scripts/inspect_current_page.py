@@ -14,9 +14,12 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from nequi_datamind.parser.blocks import extract_managed_block  # noqa: E402
-from nequi_datamind.parser.documents import parse_dp_page, parse_tribe_page  # noqa: E402
-from nequi_datamind.plugin.helpers.assets import extract_asset_image_keys  # noqa: E402
+from data_products.parser.blocks import extract_managed_block  # noqa: E402
+from data_products.parser.documents import (
+    parse_dp_page,
+    parse_tribe_page,
+)  # noqa: E402
+from data_products.plugin.helpers.assets import extract_asset_image_keys  # noqa: E402
 
 
 def main() -> int:
@@ -36,7 +39,7 @@ def main() -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Parse current wiki page markdown with the real nequi.datamind parser "
+            "Parse current wiki page markdown with the real data.products parser "
             "and emit a structured JSON summary."
         )
     )
@@ -106,9 +109,14 @@ def inspect_dp(args: argparse.Namespace, content: str) -> dict:
         else []
     )
     architecture_keys = (
-        sorted(extract_asset_image_keys(architecture_block.body)) if architecture_block else []
+        sorted(extract_asset_image_keys(architecture_block.body))
+        if architecture_block
+        else []
     )
-    present_blocks = sorted(set(document.blocks) | ({architecture_block.name} if architecture_block else set()))
+    present_blocks = sorted(
+        set(document.blocks)
+        | ({architecture_block.name} if architecture_block else set())
+    )
     missing_blocks = [
         name
         for name in (

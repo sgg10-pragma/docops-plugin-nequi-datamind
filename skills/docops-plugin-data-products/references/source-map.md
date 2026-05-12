@@ -18,19 +18,19 @@ This file lists the repo artifacts that are the source of truth for this skill.
 
 ## Canonical examples
 
-- `src/nequi_datamind/resources/examples/create_tribe_input.yaml`
-- `src/nequi_datamind/resources/examples/create_dp_input.yaml`
-- `src/nequi_datamind/resources/examples/update_dp_input.yaml`
+- `src/data_products/resources/examples/create_tribe_input.yaml`
+- `src/data_products/resources/examples/create_dp_input.yaml`
+- `src/data_products/resources/examples/update_dp_input.yaml`
 
 ## Behavioral code sources
 
-- `src/nequi_datamind/plugin/entrypoint.py`
-- `src/nequi_datamind/plugin/plans/registry.py`
-- `src/nequi_datamind/plugin/helpers/assets.py`
-- `src/nequi_datamind/models/config.py`
-- `src/nequi_datamind/models/commands.py`
-- `src/nequi_datamind/models/content.py`
-- `src/nequi_datamind/parser/documents.py`
+- `src/data_products/plugin/entrypoint.py`
+- `src/data_products/plugin/plans/registry.py`
+- `src/data_products/plugin/helpers/assets.py`
+- `src/data_products/models/config.py`
+- `src/data_products/models/commands.py`
+- `src/data_products/models/content.py`
+- `src/data_products/parser/documents.py`
 
 ## Behavioral tests
 

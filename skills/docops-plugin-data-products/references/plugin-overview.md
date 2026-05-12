@@ -1,6 +1,6 @@
 # Plugin Overview
 
-This plugin automates DataMind documentation in Nequi through three command-oriented flows.
+This plugin automates DataProduct documentation in through three command-oriented flows.
 
 ## What it does
 

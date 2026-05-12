@@ -63,7 +63,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Scan a target repository and emit JSON hints useful for building a "
-            "`nequi.datamind` create_dp or update_dp payload."
+            "`data.products` create_dp or update_dp payload."
         )
     )
     parser.add_argument(
@@ -94,7 +94,14 @@ def build_summary(repo: Path) -> dict:
     manifest_files = [
         path
         for path in files
-        if path.name in {"pyproject.toml", "package.json", "requirements.txt", "Dockerfile", "Makefile"}
+        if path.name
+        in {
+            "pyproject.toml",
+            "package.json",
+            "requirements.txt",
+            "Dockerfile",
+            "Makefile",
+        }
         or path.name.startswith("requirements")
     ]
 
@@ -116,9 +123,14 @@ def build_summary(repo: Path) -> dict:
     architecture_images = sorted(
         str(path.relative_to(repo))
         for path in image_files
-        if any(token in path.name.lower() for token in ("arch", "diagram", "flow", "design"))
+        if any(
+            token in path.name.lower()
+            for token in ("arch", "diagram", "flow", "design")
+        )
     )
-    service_id_candidates = sorted(set(re.findall(r"\b[A-Z]{2,}[0-9]{2,}\b", text_blob)))
+    service_id_candidates = sorted(
+        set(re.findall(r"\b[A-Z]{2,}[0-9]{2,}\b", text_blob))
+    )
     description = first_available_description(
         readme_files,
         dag_infos,
@@ -142,7 +154,9 @@ def build_summary(repo: Path) -> dict:
             "platform": None,
             "page": {
                 "name": repo.name.replace("-", " "),
-                "service_id": service_id_candidates[0] if service_id_candidates else None,
+                "service_id": (
+                    service_id_candidates[0] if service_id_candidates else None
+                ),
                 "github_link": github_remote,
                 "info": {
                     "description": description,
@@ -159,7 +173,9 @@ def build_summary(repo: Path) -> dict:
                     "arch_diagram": {
                         "source": {
                             "kind": "local_file",
-                            "path": architecture_images[0] if architecture_images else None,
+                            "path": (
+                                architecture_images[0] if architecture_images else None
+                            ),
                             "relative_to": "input_dir",
                         },
                         "media_type": "image/png" if architecture_images else None,
@@ -184,9 +200,12 @@ def build_summary(repo: Path) -> dict:
     if not service_id_candidates:
         questions_to_confirm.append("¿Cuál es el `service_id` de este Data Product?")
     if not dag_candidates:
-        questions_to_confirm.append("¿Existen DAGs que deban quedar documentados en la página?")
+        questions_to_confirm.append(
+            "¿Existen DAGs que deban quedar documentados en la página?"
+        )
     elif any(
-        not info["documentation_link"] or not info["lifespan_link"] for info in dag_infos
+        not info["documentation_link"] or not info["lifespan_link"]
+        for info in dag_infos
     ):
         questions_to_confirm.append(
             "Algunos DAGs fueron detectados sin links completos de documentación y hoja de vida. ¿Quieres que esos DAGs se omitan hasta confirmar URLs reales?"
@@ -219,10 +238,16 @@ def build_summary(repo: Path) -> dict:
         "candidate_sources_strings": candidate_sources,
         "candidate_architecture_images": architecture_images,
         "service_id_candidates": service_id_candidates,
-        "manifests_found": [str(path.relative_to(repo)) for path in manifest_files[:20]],
+        "manifests_found": [
+            str(path.relative_to(repo)) for path in manifest_files[:20]
+        ],
         "docs_found": [str(path.relative_to(repo)) for path in docs_files[:20]],
-        "airflow_dags_found": [str(path.relative_to(repo)) for path in airflow_dag_files[:20]],
-        "metadata_files_found": [str(path.relative_to(repo)) for path in metadata_files[:20]],
+        "airflow_dags_found": [
+            str(path.relative_to(repo)) for path in airflow_dag_files[:20]
+        ],
+        "metadata_files_found": [
+            str(path.relative_to(repo)) for path in metadata_files[:20]
+        ],
         "readmes_found": [str(path.relative_to(repo)) for path in readme_files[:10]],
         "suggested_command": "create_dp",
         "suggested_payload": suggested_payload,
@@ -344,9 +369,7 @@ def parse_dag_info(path: Path) -> dict[str, str | list[str] | None]:
         subdomain=subdomain,
         country=country,
     )
-    validation_tables = sorted(
-        set(re.findall(r'"table_name"\s*:\s*"([^"]+)"', text))
-    )
+    validation_tables = sorted(set(re.findall(r'"table_name"\s*:\s*"([^"]+)"', text)))
 
     return {
         "name": path.stem,
@@ -363,15 +386,25 @@ def parse_dag_info(path: Path) -> dict[str, str | list[str] | None]:
     }
 
 
-def extract_metadata_outputs(metadata_files: list[Path], dag_infos: list[dict]) -> list[dict]:
+def extract_metadata_outputs(
+    metadata_files: list[Path], dag_infos: list[dict]
+) -> list[dict]:
     domain = next((info["domain"] for info in dag_infos if info["domain"]), None)
-    subdomain = next((info["subdomain"] for info in dag_infos if info["subdomain"]), None)
+    subdomain = next(
+        (info["subdomain"] for info in dag_infos if info["subdomain"]), None
+    )
     outputs_by_key: dict[tuple[str | None, str], dict] = {}
     for path in metadata_files:
         text = read_text(path)
-        description = first_match(text, [r'^description:\s*"([^"]+)"', r"^description:\s*'([^']+)'"], flags=re.M)
-        columns = re.findall(r'^\s*-\s*name:\s*([A-Za-z0-9_]+)\s*$', text, re.M)
-        partition_columns = [column for column in columns if column in {"year", "month", "day"}]
+        description = first_match(
+            text,
+            [r'^description:\s*"([^"]+)"', r"^description:\s*'([^']+)'"],
+            flags=re.M,
+        )
+        columns = re.findall(r"^\s*-\s*name:\s*([A-Za-z0-9_]+)\s*$", text, re.M)
+        partition_columns = [
+            column for column in columns if column in {"year", "month", "day"}
+        ]
         table_name = infer_output_table_name(path)
         schema = infer_output_schema(table_name)
         outputs_by_key[(schema, table_name)] = {
@@ -380,7 +413,9 @@ def extract_metadata_outputs(metadata_files: list[Path], dag_infos: list[dict]) 
             "schema": schema,
             "table_name": table_name,
             "description": description,
-            "partitioning": ",".join(partition_columns) if partition_columns else "none",
+            "partitioning": (
+                ",".join(partition_columns) if partition_columns else "none"
+            ),
         }
     return list(outputs_by_key.values())
 
@@ -407,8 +442,16 @@ def extract_dag_summary(text: str) -> str | None:
     docstring_match = re.search(r'^\s*"""(.*?)"""', text, re.S | re.M)
     if not docstring_match:
         return None
-    lines = [line.strip() for line in docstring_match.group(1).splitlines() if line.strip()]
-    summary_lines = [line for line in lines if not line.startswith("####") and not line.startswith("[") and not line.startswith("Team:")]
+    lines = [
+        line.strip() for line in docstring_match.group(1).splitlines() if line.strip()
+    ]
+    summary_lines = [
+        line
+        for line in lines
+        if not line.startswith("####")
+        and not line.startswith("[")
+        and not line.startswith("Team:")
+    ]
     return " ".join(summary_lines[:3]) or None
 
 
@@ -438,8 +481,12 @@ def normalize_template_string(
         return None
     replacements = {
         "{DOMAIN.lower()}": (domain or "${DOMAIN}").lower() if domain else "${DOMAIN}",
-        "{SUBDOMAIN.lower()}": (subdomain or "${SUBDOMAIN}").lower() if subdomain else "${SUBDOMAIN}",
-        "{COUNTRY.lower()}": (country or "${COUNTRY}").lower() if country else "${COUNTRY}",
+        "{SUBDOMAIN.lower()}": (
+            (subdomain or "${SUBDOMAIN}").lower() if subdomain else "${SUBDOMAIN}"
+        ),
+        "{COUNTRY.lower()}": (
+            (country or "${COUNTRY}").lower() if country else "${COUNTRY}"
+        ),
         "{ENV_MESH}": "${ENV_MESH}",
         "{ENV}": "${ENV}",
     }

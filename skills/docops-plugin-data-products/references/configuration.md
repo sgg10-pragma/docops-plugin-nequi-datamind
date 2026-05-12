@@ -53,8 +53,8 @@ Use it when the same architecture image or source pattern is reused often across
 
 ## Defaults worth remembering
 
-- `tribe_template_path`: `resources/templates/datamind-new-tribe-page.jinja`
-- `dp_template_path`: `resources/templates/datamind-new-dp-page.jinja`
+- `tribe_template_path`: `resources/templates/dataproducts-new-tribe-page.jinja`
+- `dp_template_path`: `resources/templates/dataproducts-new-dp-page.jinja`
 - `inventory_block_name`: `inventory`
 - `dp_info_block_name`: `dp-info`
 - `dp_outputs_block_name`: `dp-outputs`

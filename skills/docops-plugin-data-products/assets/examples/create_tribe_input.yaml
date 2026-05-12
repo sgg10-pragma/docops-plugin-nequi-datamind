@@ -18,4 +18,4 @@ command:
       service_id: NE001
       documentation_link:
         label: Ver Documentación
-        target: https://dev.azure.com/nequi/core/_wiki/wikis/core?pagePath=/Core/modelo%20de%20comisiones
+        target: https://dev.azure.com/<user|company>/core/_wiki/wikis/core?pagePath=/Core/modelo%20de%20comisiones

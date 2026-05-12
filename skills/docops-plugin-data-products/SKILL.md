@@ -1,19 +1,19 @@
 ---
-name: docops-plugin-nequi-datamind
-description: Use this skill when the user wants to work with the `nequi.datamind` DocOps plugin in natural language: configure the plugin, choose between `create_tribe`, `create_dp`, or `update_dp`, derive a valid plugin input YAML from repository context, prepare `additional_info` and assets, interpret warnings and notes, or inspect current page structure before building a more accurate update payload. If `docops-host` is available, use this skill to build the plugin-specific payload and hand execution back to `docops-host` for `docs get`, `docops run`, plan/apply, and verification.
-compatibility: Requires Python 3.10+, Poetry, and the plugin repository dependencies installed. The helper scripts assume this skill lives inside the `docops-plugin-nequi-datamind` repository.
+name: docops-plugin-data-products
+description: Use this skill when the user wants to work with the `data.products` DocOps plugin in natural language: configure the plugin, choose between `create_tribe`, `create_dp`, or `update_dp`, derive a valid plugin input YAML from repository context, prepare `additional_info` and assets, interpret warnings and notes, or inspect current page structure before building a more accurate update payload. If `docops-host` is available, use this skill to build the plugin-specific payload and hand execution back to `docops-host` for `docs get`, `docops run`, plan/apply, and verification.
+compatibility: Requires Python 3.10+, Poetry, and the plugin repository dependencies installed. The helper scripts assume this skill lives inside the `docops-plugin-data-products` repository.
 metadata:
   author: sgg10
   scope: plugin-domain
-  plugin_id: nequi.datamind
+  plugin_id: data.products
   version: "0.1.0"
 ---
 
-# DocOps Plugin Nequi DataMind
+# DocOps Plugin Data Products
 
 ## Use this skill when
 
-Use this skill when the user wants help with the domain logic of the `nequi.datamind` plugin:
+Use this skill when the user wants help with the domain logic of the `data.products` plugin:
 
 - choose the correct plugin command
 - configure plugin-specific settings
@@ -212,7 +212,7 @@ Use it when the user says things like:
 - "Quiero crear el Data Product de este repo"
 - "Quiero actualizar la documentación del DP con estos cambios"
 - "Explícame este warning `missing_dp_architecture_asset`"
-- "Genera un input temporal para correr `nequi.datamind`"
+- "Genera un input temporal para correr `data.products`"
 - "Dame un `update_dp` preciso usando el contenido actual de la página"
 
 ## Validation loop

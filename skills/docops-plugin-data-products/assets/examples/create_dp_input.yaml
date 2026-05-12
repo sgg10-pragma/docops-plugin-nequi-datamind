@@ -8,7 +8,7 @@ command:
   page:
     name: modelo de comisiones
     service_id: NE001
-    github_link: https://github.com/nequi/modelo-comisiones
+    github_link: https://github.com/<user|company>/modelo-comisiones
     info:
       description: >-
         Modelo que calcula las comisiones generadas por cada transaccion

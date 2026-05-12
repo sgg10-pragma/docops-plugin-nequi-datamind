@@ -48,7 +48,7 @@ If page state matters, do not build `update_dp` blindly from memory or only from
 The sample workspace used during development is:
 
 ```text
-~/nequi/samples/azure-devops-wiki-api
+~/<user|company>/samples/azure-devops-wiki-api
 ```
 
 That sample is useful for validating the host + plugin handoff end to end.
