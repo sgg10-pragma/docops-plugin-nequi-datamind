@@ -24,7 +24,7 @@ from nequi_datamind.models import (  # noqa: E402
 from nequi_datamind.plugin import NequiDataMindPlugin  # noqa: E402
 from nequi_datamind.rendering import render_new_dp_page, render_new_tribe_page  # noqa: E402
 from nequi_datamind.utils import PackageResourceProvider  # noqa: E402
-from wikiops_sdk.domain import (  # noqa: E402
+from docops_sdk.domain import (  # noqa: E402
     AssetDefinition,
     Document,
     DocumentRef,

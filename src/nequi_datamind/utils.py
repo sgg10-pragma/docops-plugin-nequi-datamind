@@ -2,7 +2,7 @@ from importlib import resources
 from importlib.abc import Traversable
 from pathlib import PurePosixPath
 
-from wikiops_sdk.contracts import PluginResourceProvider
+from docops_sdk.contracts import PluginResourceProvider
 
 
 class PackageResourceProvider(PluginResourceProvider):

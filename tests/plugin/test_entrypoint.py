@@ -1,4 +1,4 @@
-from wikiops_sdk.domain import ChangeSet, CreateChildDocumentOperation
+from docops_sdk.domain import ChangeSet, CreateChildDocumentOperation
 
 from nequi_datamind.models import NequiDataMindConfig, NequiDataMindInput
 

@@ -1,4 +1,4 @@
-from wikiops_sdk.domain import CreateChildDocumentOperation, PutAssetOperation, UpdateDocumentOperation
+from docops_sdk.domain import CreateChildDocumentOperation, PutAssetOperation, UpdateDocumentOperation
 
 from nequi_datamind.models import CreateDpCommand, NequiDataMindConfig
 from nequi_datamind.plugin.plans import create_dp

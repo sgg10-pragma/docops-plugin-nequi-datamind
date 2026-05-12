@@ -269,8 +269,8 @@ def parse_markdown_link(value: str) -> MarkdownLink | None:
         when the input is empty after trimming.
 
     Examples:
-        >>> parse_markdown_link("[WikiOps](https://example.com)")
-        MarkdownLink(label='WikiOps', target='https://example.com')
+        >>> parse_markdown_link("[DocOps](https://example.com)")
+        MarkdownLink(label='DocOps', target='https://example.com')
         >>> parse_markdown_link("Just text")
         MarkdownLink(label='Just text', target='Just text')
     """

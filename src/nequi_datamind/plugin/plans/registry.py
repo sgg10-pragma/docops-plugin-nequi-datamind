@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from wikiops_sdk.contracts import PluginManifest, PluginResourceProvider
-from wikiops_sdk.domain import ChangeSet, ExecutionContext
+from docops_sdk.contracts import PluginManifest, PluginResourceProvider
+from docops_sdk.domain import ChangeSet, ExecutionContext
 
 from nequi_datamind.models import NequiDataMindConfig
 

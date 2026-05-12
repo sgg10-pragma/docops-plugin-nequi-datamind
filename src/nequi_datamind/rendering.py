@@ -1,7 +1,7 @@
 from typing import Any, Dict
 
 from jinja2 import Environment, StrictUndefined
-from wikiops_sdk.contracts import PluginResourceProvider
+from docops_sdk.contracts import PluginResourceProvider
 
 from nequi_datamind.models import (
     DP_ARCHITECTURE_ASSET_KEY,

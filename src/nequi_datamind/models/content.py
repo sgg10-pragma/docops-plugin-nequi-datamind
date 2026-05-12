@@ -1,5 +1,5 @@
 from pydantic import Field
-from wikiops_sdk.domain import AssetDefinition
+from docops_sdk.domain import AssetDefinition
 
 from .base import StrictModel
 from .common import MarkdownLink

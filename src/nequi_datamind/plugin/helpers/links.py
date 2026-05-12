@@ -1,6 +1,6 @@
 from urllib.parse import parse_qsl, quote, urlencode, urlparse, urlunparse
 
-from wikiops_sdk.domain import Document, NoteMessage, WarningMessage
+from docops_sdk.domain import Document, NoteMessage, WarningMessage
 
 from nequi_datamind.models import CreateDpCommand, NequiDataMindConfig
 

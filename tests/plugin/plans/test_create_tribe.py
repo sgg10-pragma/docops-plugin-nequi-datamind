@@ -1,4 +1,4 @@
-from wikiops_sdk.domain import CreateChildDocumentOperation
+from docops_sdk.domain import CreateChildDocumentOperation
 
 from nequi_datamind.models import CreateTribeCommand, NequiDataMindConfig
 from nequi_datamind.plugin.plans import create_tribe

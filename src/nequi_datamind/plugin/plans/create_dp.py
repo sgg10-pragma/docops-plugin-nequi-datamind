@@ -1,7 +1,7 @@
 from typing import List
 
-from wikiops_sdk.contracts import PluginManifest, PluginResourceProvider
-from wikiops_sdk.domain import (
+from docops_sdk.contracts import PluginManifest, PluginResourceProvider
+from docops_sdk.domain import (
     ChangeSet,
     CreateChildDocumentOperation,
     ExecutionContext,

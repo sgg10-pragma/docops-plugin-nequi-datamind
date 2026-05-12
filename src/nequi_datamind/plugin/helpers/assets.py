@@ -2,7 +2,7 @@ from dataclasses import dataclass
 import re
 from typing import AbstractSet, Any, Mapping
 
-from wikiops_sdk.domain import PutAssetOperation, WarningMessage
+from docops_sdk.domain import PutAssetOperation, WarningMessage
 
 from nequi_datamind.models import (
     CreateDpCommand,

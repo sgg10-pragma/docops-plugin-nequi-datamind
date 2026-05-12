@@ -1,6 +1,6 @@
 from pydantic import Field, ConfigDict
-from wikiops_sdk.domain import AssetPolicy
-from wikiops_sdk.contracts import PluginConfigModel, PluginInputModel
+from docops_sdk.domain import AssetPolicy
+from docops_sdk.contracts import PluginConfigModel, PluginInputModel
 
 from .common import LinkStrategy
 from .commands import CommandModel

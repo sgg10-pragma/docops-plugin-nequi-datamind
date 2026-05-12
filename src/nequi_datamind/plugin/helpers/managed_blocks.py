@@ -1,6 +1,6 @@
 from typing import Any
 
-from wikiops_sdk.domain import WarningMessage
+from docops_sdk.domain import WarningMessage
 
 from nequi_datamind.parser import (
     apply_dag_table_patch,

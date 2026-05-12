@@ -1,5 +1,5 @@
-from wikiops_sdk.contracts import PluginManifest, PluginResourceProvider
-from wikiops_sdk.domain import ChangeSet, ExecutionContext, ProviderCapability
+from docops_sdk.contracts import PluginManifest, PluginResourceProvider
+from docops_sdk.domain import ChangeSet, ExecutionContext, ProviderCapability
 
 from nequi_datamind.models import NequiDataMindConfig, NequiDataMindInput
 from nequi_datamind.utils import PackageResourceProvider
