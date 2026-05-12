@@ -1,0 +1,56 @@
+command:
+  type: update_dp
+  dp_page_alias: commissions_dp
+  patch:
+    info:
+      frequency: Semanal
+      execution_time: 03:30 AM
+      developer: Data Mind - Pricing
+    additional_info:
+      markdown_content: |-
+        ## Cambios recientes
+        - Se ajustó la ventana de ejecución semanal.
+        - Validaciones de backfill pendientes.
+
+        ## Evidencia del cambio
+        ![Reporte de backfill](asset://backfill-report)
+
+        ## Arquitectura vigente
+        ![Arquitectura de referencia](asset://arch_diagram)
+      assets:
+        backfill-report:
+          source:
+            kind: local_file
+            path: ./trusted-assets/modelo-comisiones-backfill-report.png
+            relative_to: input_dir
+          media_type: image/png
+    outputs:
+      update:
+        - schema: curated
+          table_name: commissions_daily
+          description: Tabla diaria consolidada con las comisiones por transaccion.
+      append:
+        - domain: finance
+          subdomain: commissions
+          schema: sandbox
+          table_name: commissions_validation
+          description: Tabla temporal para validaciones del modelo.
+          partitioning: execution_date
+      delete:
+        - schema: analytics
+          table_name: commissions_legacy
+    dags:
+      update:
+        - name: dag_commissions
+          documentation_link: https://airflow.example.test/dags/dag_commissions/docs-v2
+      append:
+        - name: dag_commissions_backfill
+          documentation_link: https://airflow.example.test/dags/dag_commissions_backfill/docs
+          lifespan_link: https://airflow.example.test/dags/dag_commissions_backfill/lifecycle
+    assets:
+      arch_diagram:
+        source:
+          kind: local_file
+          path: ./trusted-assets/modelo-comisiones-arquitectura-v2.png
+          relative_to: input_dir
+        media_type: image/png

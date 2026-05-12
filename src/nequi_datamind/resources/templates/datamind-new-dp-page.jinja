@@ -1,0 +1,62 @@
+<table style="width:100%;">
+  <tbody>
+    <tr>
+      <td style="width:15%;padding-top: 3%;" >
+
+![nequi-colombia-logo-CF8C45C51E-seeklogo.com.png](/.attachments/nequi-colombia-logo-CF8C45C51E-seeklogo.com-a9ecdbaa-ab8d-437e-ad86-542fabced39d.png)
+
+</td>
+      <td align="center" style="font-size:35px; width:80%;"><b>{{ name | title }}</b></td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+<p align="center">
+  <img height="30" src="https://img.shields.io/badge/Estado-Activo-2334D058" alt="Estado">
+  <img height="30" src="https://img.shields.io/badge/Service%20ID-{{service_id}}-DA0081" alt="Service ID">
+  <a href="{{github_link}}" target="_blank">
+    <img height="30" src="https://img.shields.io/badge/GitHub-Repositorio🔗-blue?logo=github" alt="GitHub Repository">
+  </a>
+</p>
+
+
+<!-- managed:dp-info:start format=markdown -->
+## 📋 Descripción
+{{ description }}
+
+## 📊 Detalles
+- **Frecuencia:** {{ frequency }}
+- **Fecha de ejecución:** {{ execution_date }}
+- **Hora:** {{ execution_time }}
+- **Fuentes:**{% for source in sources %}
+  - {{ source }}{% endfor %}
+- **Componentes del modelo:**{% for component in components %}
+  - {{ component }}{% endfor %}
+- **Desarrollador:** {{ developer }}
+<!-- managed:dp-info:end -->
+
+<!-- managed:dp-additional-info:start format=markdown -->
+{{ additional_info_block }}
+<!-- managed:dp-additional-info:end -->
+
+## 📌 Outputs del Producto de Datos
+
+<!-- managed:dp-outputs:start format=table -->
+| Índice | Dominio | Sub-dominio | Esquema | Nombre de tabla | Descripción sobre el contenido de la tabla | Particionamiento |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |{% for output in outputs %}
+| {{ loop.index }} | {{ output.domain }} | {{ output.subdomain }} | {{ output.schema }} | {{ output.table_name }} | {{ output.description }} | {{ output.partitioning }} |{% endfor %}
+<!-- managed:dp-outputs:end -->
+
+<!-- managed:dp-architecture:start format=markdown -->
+{{ architecture_block }}
+<!-- managed:dp-architecture:end -->
+
+## 📌 DAGs Asociados
+
+<!-- managed:dp-dags-docs:start format=table -->
+| Índice | Nombre del DAG | Documentación del DAG | Hoja de Vida del DAG |
+| :---: | :--- | :--- | :--- |{% for dag in dags %}
+| {{ loop.index }} | {{ dag.name }} | [Documentación]({{ dag.documentation_link }}) | [Hoja de Vida]({{ dag.lifespan_link }}) |{% endfor %}
+<!-- managed:dp-dags-docs:end -->
