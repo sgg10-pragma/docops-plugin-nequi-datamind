@@ -1,4 +1,4 @@
-from nequi_datamind.models import (
+from data_products.models import (
     DataProductAdditionalInfoPatch,
     DataProductDagRow,
     DataProductDagRowKey,
@@ -10,7 +10,7 @@ from nequi_datamind.models import (
     DataProductOutputRowKey,
     DataProductOutputTablePatch,
 )
-from nequi_datamind.parser.patching import (
+from data_products.parser.patching import (
     apply_dag_table_patch,
     apply_output_table_patch,
     merge_additional_info_patch,
@@ -82,7 +82,9 @@ def test_apply_output_table_patch_reports_missing_updates_and_deletes() -> None:
         ],
     )
 
-    updated_rows, missing_updates, missing_deletes = apply_output_table_patch(rows, patch)
+    updated_rows, missing_updates, missing_deletes = apply_output_table_patch(
+        rows, patch
+    )
 
     assert len(updated_rows) == 2
     assert len(missing_updates) == 1

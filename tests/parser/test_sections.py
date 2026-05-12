@@ -1,4 +1,4 @@
-from nequi_datamind.models import (
+from data_products.models import (
     DataProductDagRow,
     DataProductInfo,
     DataProductOutput,
@@ -6,8 +6,8 @@ from nequi_datamind.models import (
     DataProductOutputTablePatch,
     InventoryRow,
 )
-from nequi_datamind.parser import apply_output_table_patch
-from nequi_datamind.parser.sections import (
+from data_products.parser import apply_output_table_patch
+from data_products.parser.sections import (
     parse_additional_info_block,
     parse_dags_table,
     parse_dp_info_block,
@@ -32,7 +32,9 @@ def test_parse_inventory_table_ignores_blank_placeholder_row() -> None:
     assert parse_inventory_table(table) == []
 
 
-def test_render_inventory_table_sorts_rows_and_renders_placeholder_for_empty_input() -> None:
+def test_render_inventory_table_sorts_rows_and_renders_placeholder_for_empty_input() -> (
+    None
+):
     rows = [
         InventoryRow(
             name="Zeta",
@@ -157,7 +159,9 @@ def test_apply_output_table_patch_updates_single_field() -> None:
         ]
     )
 
-    updated_rows, missing_updates, missing_deletes = apply_output_table_patch(rows, patch)
+    updated_rows, missing_updates, missing_deletes = apply_output_table_patch(
+        rows, patch
+    )
 
     assert missing_updates == []
     assert missing_deletes == []

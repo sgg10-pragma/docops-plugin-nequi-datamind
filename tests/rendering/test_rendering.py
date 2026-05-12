@@ -1,7 +1,7 @@
 import pytest
 from jinja2 import UndefinedError
 
-from nequi_datamind.rendering import (
+from data_products.rendering import (
     render_dp_architecture_block,
     render_new_dp_page,
     render_new_tribe_page,
@@ -12,7 +12,7 @@ from nequi_datamind.rendering import (
 def test_render_new_tribe_page_renders_seed_inventory(resources, tribe_command) -> None:
     content = render_new_tribe_page(
         resources,
-        "resources/templates/datamind-new-tribe-page.jinja",
+        "resources/templates/dataproducts-new-tribe-page.jinja",
         tribe_command,
     )
 
@@ -27,7 +27,7 @@ def test_render_new_dp_page_renders_managed_sections_and_additional_info(
 ) -> None:
     content = render_new_dp_page(
         resources,
-        "resources/templates/datamind-new-dp-page.jinja",
+        "resources/templates/dataproducts-new-dp-page.jinja",
         dp_page,
     )
 

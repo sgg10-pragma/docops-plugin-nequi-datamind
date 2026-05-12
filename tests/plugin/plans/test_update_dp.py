@@ -1,7 +1,7 @@
 from docops_sdk.domain import PutAssetOperation, UpdateDocumentOperation
 
-from nequi_datamind.models import NequiDataMindConfig, UpdateDpCommand
-from nequi_datamind.plugin.plans import update_dp
+from data_products.models import DataProductsConfig, UpdateDpCommand
+from data_products.plugin.plans import update_dp
 
 
 def test_update_dp_changes_only_managed_info_section(
@@ -20,7 +20,7 @@ def test_update_dp_changes_only_managed_info_section(
 
     changeset = update_dp.build_changeset(
         ctx,
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         command,
         resources=plugin.resources,
         manifest=plugin.manifest,
@@ -31,7 +31,10 @@ def test_update_dp_changes_only_managed_info_section(
     assert isinstance(operation, UpdateDocumentOperation)
     assert "- **Frecuencia:** Semanal" in operation.new_content
     assert "asset://arch_diagram" in operation.new_content
-    assert '<a href="https://github.com/nequi/modelo-comisiones"' in operation.new_content
+    assert (
+        '<a href="https://github.com/<user|company>/modelo-comisiones"'
+        in operation.new_content
+    )
 
 
 def test_update_dp_replaces_architecture_diagram_without_changing_markdown(
@@ -46,12 +49,14 @@ def test_update_dp_replaces_architecture_diagram_without_changing_markdown(
     )
     command = UpdateDpCommand(
         dp_page_alias="dp_page",
-        patch={"assets": {"arch_diagram": asset_definition("./assets/updated-arch.png")}},
+        patch={
+            "assets": {"arch_diagram": asset_definition("./assets/updated-arch.png")}
+        },
     )
 
     changeset = update_dp.build_changeset(
         ctx,
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         command,
         resources=plugin.resources,
         manifest=plugin.manifest,
@@ -76,7 +81,9 @@ def test_update_dp_appends_missing_additional_info_block_in_non_strict_mode(
         "<!-- managed:dp-additional-info:end -->\n\n",
         "",
     )
-    stripped_doc = dp_doc.model_copy(update={"content": content_without_additional_info})
+    stripped_doc = dp_doc.model_copy(
+        update={"content": content_without_additional_info}
+    )
     ctx = execution_context(
         plugin_config={"strict_managed_blocks": False},
         documents={"dp_page": stripped_doc},
@@ -96,7 +103,7 @@ def test_update_dp_appends_missing_additional_info_block_in_non_strict_mode(
 
     changeset = update_dp.build_changeset(
         ctx,
-        NequiDataMindConfig(strict_managed_blocks=False),
+        DataProductsConfig(strict_managed_blocks=False),
         command,
         resources=plugin.resources,
         manifest=plugin.manifest,
@@ -131,7 +138,7 @@ def test_update_dp_warns_when_declared_additional_info_assets_are_not_referenced
 
     changeset = update_dp.build_changeset(
         ctx,
-        NequiDataMindConfig(),
+        DataProductsConfig(),
         command,
         resources=plugin.resources,
         manifest=plugin.manifest,

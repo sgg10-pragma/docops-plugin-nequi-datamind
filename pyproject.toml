@@ -1,7 +1,7 @@
 [project]
-name = "docops-plugin-nequi-datamind"
-version = "1.0.0"
-description = "DocOps plugin for automating DataMind documentation at Nequi. It maintains data product inventories in Markdown, updates managed tables, and plans documentation subpages through a declarative, portable workflow aligned with the DocOps SDK."
+name = "docops-plugin-data-products"
+version = "1.1.0"
+description = "DocOps plugin for automating DataProducts documentation. It maintains data product inventories in Markdown, updates managed tables, and plans documentation subpages through a declarative, portable workflow aligned with the DocOps SDK."
 authors = [
     {name = "Sebastian Granda Gallego",email = "sebastian.granda@pragma.com.co"}
 ]
@@ -14,11 +14,11 @@ dependencies = [
 ]
 
 [project.entry-points."docops.plugins"]
-"nequi.datamind" = "nequi_datamind:NequiDataMindPlugin"
+"data.products" = "data_products:DataProductsPlugin"
 
 [tool.poetry]
 packages = [
-    {include = "nequi_datamind", from = "src"}
+    {include = "data_products", from = "src"}
 ]
 
 [dependency-groups]

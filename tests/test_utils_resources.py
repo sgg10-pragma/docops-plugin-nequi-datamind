@@ -1,21 +1,21 @@
 import pytest
 
-from nequi_datamind.utils import PackageResourceProvider
+from data_products.utils import PackageResourceProvider
 
 
 def test_package_resource_provider_lists_templates() -> None:
-    provider = PackageResourceProvider("nequi_datamind")
+    provider = PackageResourceProvider("data_products")
 
-    assert provider.has("resources/templates/datamind-new-dp-page.jinja") is True
-    assert provider.has("resources/templates/datamind-new-tribe-page.jinja") is True
+    assert provider.has("resources/templates/dataproducts-new-dp-page.jinja") is True
+    assert provider.has("resources/templates/dataproducts-new-tribe-page.jinja") is True
     assert provider.list("resources/templates") == [
-        "resources/templates/datamind-new-dp-page.jinja",
-        "resources/templates/datamind-new-tribe-page.jinja",
+        "resources/templates/dataproducts-new-dp-page.jinja",
+        "resources/templates/dataproducts-new-tribe-page.jinja",
     ]
 
 
 def test_package_resource_provider_lists_example_inputs() -> None:
-    provider = PackageResourceProvider("nequi_datamind")
+    provider = PackageResourceProvider("data_products")
 
     assert provider.has("resources/examples/create_tribe_input.yaml") is True
     assert provider.has("resources/examples/create_dp_input.yaml") is True
@@ -28,7 +28,7 @@ def test_package_resource_provider_lists_example_inputs() -> None:
 
 
 def test_package_resource_provider_reads_text_and_bytes() -> None:
-    provider = PackageResourceProvider("nequi_datamind")
+    provider = PackageResourceProvider("data_products")
 
     assert provider.read_text("resources/examples/create_dp_input.yaml").startswith(
         "command:"
@@ -39,7 +39,7 @@ def test_package_resource_provider_reads_text_and_bytes() -> None:
 
 
 def test_package_resource_provider_rejects_invalid_paths() -> None:
-    provider = PackageResourceProvider("nequi_datamind")
+    provider = PackageResourceProvider("data_products")
 
     with pytest.raises(ValueError, match="must not traverse parent directories"):
         provider.read_text("../secret.txt")

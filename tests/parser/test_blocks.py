@@ -1,6 +1,6 @@
 import pytest
 
-from nequi_datamind.parser.blocks import (
+from data_products.parser.blocks import (
     extract_managed_block,
     parse_managed_block_attributes,
     replace_or_append_managed_block,
@@ -45,7 +45,9 @@ def test_replace_or_append_managed_block_appends_new_block_with_format() -> None
     assert updated.endswith("<!-- managed:summary:end -->\n")
 
 
-def test_replace_or_append_managed_block_raises_when_missing_and_append_disabled() -> None:
+def test_replace_or_append_managed_block_raises_when_missing_and_append_disabled() -> (
+    None
+):
     with pytest.raises(ValueError, match="Managed block 'summary' was not found"):
         replace_or_append_managed_block(
             "# Title",
