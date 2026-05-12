@@ -106,7 +106,7 @@ Do not use a raw path field in the plugin payload. The plugin expects an alias, 
 
 If you only know the path of the page to update:
 
-1. return to `wikiops-host`
+1. return to `docops-host`
 2. read the page with `docs get --path` or create/use a ref alias in config
 3. come back with a usable `dp_page_alias`
 
@@ -129,7 +129,7 @@ Do not use `replace`.
 
 ### Best practice
 
-Before constructing `update_dp`, inspect the current page content first through `wikiops-host`, then parse it with `scripts/inspect_current_page.py`.
+Before constructing `update_dp`, inspect the current page content first through `docops-host`, then parse it with `scripts/inspect_current_page.py`.
 
 ### Ask these questions if missing
 

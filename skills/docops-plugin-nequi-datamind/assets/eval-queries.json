@@ -1,6 +1,6 @@
 [
   {
-    "query": "Escanea el proyecto actual y crea el DP correspondiente en WikiOps",
+    "query": "Escanea el proyecto actual y crea el DP correspondiente en DocOps",
     "should_trigger": true
   },
   {
@@ -36,11 +36,11 @@
     "should_trigger": true
   },
   {
-    "query": "Read the current page with wikiops docs get and run the host in apply mode",
+    "query": "Read the current page with docops docs get and run the host in apply mode",
     "should_trigger": false
   },
   {
-    "query": "Configura el provider de Azure DevOps para wikiops",
+    "query": "Configura el provider de Azure DevOps para docops",
     "should_trigger": false
   },
   {
@@ -52,19 +52,19 @@
     "should_trigger": false
   },
   {
-    "query": "Quiero escribir un provider nuevo para wikiops-sdk",
+    "query": "Quiero escribir un provider nuevo para docops-sdk",
     "should_trigger": false
   },
   {
-    "query": "Muéstrame qué plugins y providers tengo instalados en wikiops",
+    "query": "Muéstrame qué plugins y providers tengo instalados en docops",
     "should_trigger": false
   },
   {
-    "query": "Haz un code review del host wikiops y su CLI",
+    "query": "Haz un code review del host docops y su CLI",
     "should_trigger": false
   },
   {
-    "query": "Corre wikiops docs get y luego wikiops run por mí",
+    "query": "Corre docops docs get y luego docops run por mí",
     "should_trigger": false
   }
 ]

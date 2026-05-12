@@ -37,7 +37,7 @@ This skill should help the agent:
 - understand managed blocks and assets
 - react correctly to plugin warnings and notes
 
-This skill should not replace `wikiops-host` for execution, page reads, or provider setup.
+This skill should not replace `docops-host` for execution, page reads, or provider setup.
 
 ## Typical use cases
 

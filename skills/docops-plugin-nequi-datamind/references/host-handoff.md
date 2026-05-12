@@ -1,6 +1,6 @@
 # Host Handoff
 
-This file defines how this plugin skill should collaborate with `wikiops-host`.
+This file defines how this plugin skill should collaborate with `docops-host`.
 
 ## Use this skill for
 
@@ -11,12 +11,12 @@ This file defines how this plugin skill should collaborate with `wikiops-host`.
 - deciding assets and `additional_info`
 - interpreting plugin warnings and notes
 
-## Use `wikiops-host` for
+## Use `docops-host` for
 
 - configuring the host and providers
 - inspecting installed plugins/providers
-- reading current page content with `wikiops docs get`
-- executing `wikiops run`
+- reading current page content with `docops docs get`
+- executing `docops run`
 - reviewing `ChangeSet`, diff, and apply results
 - verifying final page content after apply
 
@@ -24,18 +24,18 @@ This file defines how this plugin skill should collaborate with `wikiops-host`.
 
 ### Create flow
 
-1. `wikiops-host` confirms runtime and plugin availability
+1. `docops-host` confirms runtime and plugin availability
 2. this skill builds a valid `create_tribe` or `create_dp` payload
-3. `wikiops-host` runs plan mode
-4. `wikiops-host` optionally applies changes
+3. `docops-host` runs plan mode
+4. `docops-host` optionally applies changes
 
 ### Update flow
 
-1. `wikiops-host` reads the current page markdown
+1. `docops-host` reads the current page markdown
 2. this skill parses that markdown with `scripts/inspect_current_page.py`
 3. this skill builds the smallest valid `update_dp` payload
-4. `wikiops-host` runs the plan and optionally apply
-5. `wikiops-host` re-reads the page to verify the final state
+4. `docops-host` runs the plan and optionally apply
+5. `docops-host` re-reads the page to verify the final state
 
 This is the default update path. Do not skip step 1 unless the user explicitly accepts a blind patch.
 

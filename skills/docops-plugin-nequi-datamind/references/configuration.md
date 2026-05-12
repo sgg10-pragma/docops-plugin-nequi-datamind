@@ -71,6 +71,6 @@ If the user says "Ayúdame con la configuración de este plugin", focus on:
 3. whether local asset roots must be allowed
 4. whether a default `arch_diagram` should be configured
 
-When the user only wants host/provider setup, stop and hand that part back to `wikiops-host` instead of expanding into plugin config automatically.
+When the user only wants host/provider setup, stop and hand that part back to `docops-host` instead of expanding into plugin config automatically.
 
-Do not drift into host provider/profile configuration; that belongs to `wikiops-host`.
+Do not drift into host provider/profile configuration; that belongs to `docops-host`.

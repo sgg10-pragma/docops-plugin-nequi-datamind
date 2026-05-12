@@ -75,4 +75,4 @@ Ask those when needed.
 
 ## Important limitation
 
-The scanner is a helper. It does not replace reading the current WikiOps page when preparing `update_dp`.
+The scanner is a helper. It does not replace reading the current DocOps page when preparing `update_dp`.
