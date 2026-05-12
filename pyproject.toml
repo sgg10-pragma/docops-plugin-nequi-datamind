@@ -1,9 +1,9 @@
 [project]
-name = "wikiops-plugin-nequi-datamind"
+name = "docops-plugin-nequi-datamind"
 version = "1.0.0"
-description = "WikiOps plugin for automating DataMind documentation at Nequi. It maintains data product inventories in Markdown, updates managed tables, and plans documentation subpages through a declarative, portable workflow aligned with the WikiOps SDK."
+description = "DocOps plugin for automating DataMind documentation at Nequi. It maintains data product inventories in Markdown, updates managed tables, and plans documentation subpages through a declarative, portable workflow aligned with the DocOps SDK."
 authors = [
-    {name = "Sebastian Granda Gallego",email = "segrand@nequi.com"}
+    {name = "Sebastian Granda Gallego",email = "sebastian.granda@pragma.com.co"}
 ]
 readme = "README.md"
 requires-python = ">=3.10,<4.0"
@@ -13,7 +13,7 @@ dependencies = [
     "docops-sdk @ git+https://github.com/somospragma/docops-sdk.git@v1.0.0",
 ]
 
-[project.entry-points."wikiops.plugins"]
+[project.entry-points."docops.plugins"]
 "nequi.datamind" = "nequi_datamind:NequiDataMindPlugin"
 
 [tool.poetry]
