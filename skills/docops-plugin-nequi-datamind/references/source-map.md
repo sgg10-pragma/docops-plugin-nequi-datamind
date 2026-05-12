@@ -44,6 +44,8 @@ This file lists the repo artifacts that are the source of truth for this skill.
 
 ## Host coordination references
 
-- `/home/sgg10/home/github/wikiops/docops/skills/docops-host/SKILL.md`
-- `/home/sgg10/home/github/wikiops/docops/skills/docops-host/references/workflows.md`
-- `/home/sgg10/home/github/wikiops/docops/docs/execution-flow.md`
+These files live in the `docops` host repository (`github.com/somospragma/docops`):
+
+- `skills/docops-host/SKILL.md`
+- `skills/docops-host/references/workflows.md`
+- `docs/execution-flow.md`
