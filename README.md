@@ -1,6 +1,6 @@
-# docops-plugin-nequi-datamind
+# docops-plugin-data-products
 
-Plugin de DocOps para automatizar la documentación de DataMind en Nequi.
+Plugin de DocOps para automatizar la documentación de DataProducts.
 
 El plugin trabaja sobre páginas Markdown y bloques managed para:
 
@@ -42,7 +42,7 @@ Con `pip`:
 
 ```bash
 python -m pip install \
-  "docops-plugin-nequi-datamind @ git+ssh://git@github.com/somospragma/docops-plugin-nequi-datamind.git@main"
+  "docops-plugin-data-products @ git+ssh://git@github.com/somospragma/docops-plugin-data-products.git@main"
 ```
 
 Con Poetry 2 en `pyproject.toml`:
@@ -50,7 +50,7 @@ Con Poetry 2 en `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-  "docops-plugin-nequi-datamind @ git+ssh://git@github.com/somospragma/docops-plugin-nequi-datamind.git@main",
+  "docops-plugin-data-products @ git+ssh://git@github.com/somospragma/docops-plugin-data-products.git@main",
 ]
 ```
 
@@ -63,7 +63,7 @@ poetry install
 Si prefieres agregarlo por comando:
 
 ```bash
-poetry add "git+ssh://git@github.com/somospragma/docops-plugin-nequi-datamind.git#main"
+poetry add "git+ssh://git@github.com/somospragma/docops-plugin-data-products.git#main"
 ```
 
 Notas:
@@ -75,7 +75,7 @@ El paquete expone el entrypoint de DocOps:
 
 ```toml
 [project.entry-points."docops.plugins"]
-"nequi.datamind" = "nequi_datamind:NequiDataMindPlugin"
+"data.products" = "data_products:DataProductsPlugin"
 ```
 
 ## Uso mínimo
@@ -107,7 +107,7 @@ command:
   page:
     name: modelo de comisiones
     service_id: NE001
-    github_link: https://github.com/nequi/modelo-comisiones
+    github_link: https://github.com/<user|company>/modelo-comisiones
     info:
       description: Modelo que calcula comisiones.
       frequency: Diario
@@ -167,14 +167,14 @@ Reglas importantes:
 
 El paquete incluye:
 
-- templates en `src/nequi_datamind/resources/templates/`
-- ejemplos en `src/nequi_datamind/resources/examples/`
+- templates en `src/data_products/resources/templates/`
+- ejemplos en `src/data_products/resources/examples/`
 
 Ejemplos disponibles:
 
-- `src/nequi_datamind/resources/examples/create_tribe_input.yaml`
-- `src/nequi_datamind/resources/examples/create_dp_input.yaml`
-- `src/nequi_datamind/resources/examples/update_dp_input.yaml`
+- `src/data_products/resources/examples/create_tribe_input.yaml`
+- `src/data_products/resources/examples/create_dp_input.yaml`
+- `src/data_products/resources/examples/update_dp_input.yaml`
 
 ## Tests
 

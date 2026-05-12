@@ -8,7 +8,7 @@ Actualiza secciones managed de una página de Data Product existente y, cuando a
 
 Ver ejemplo real completo:
 
-- [`../../../src/nequi_datamind/resources/examples/update_dp_input.yaml`](../../../src/nequi_datamind/resources/examples/update_dp_input.yaml)
+- [`../../../src/data_products/resources/examples/update_dp_input.yaml`](../../../src/data_products/resources/examples/update_dp_input.yaml)
 
 ## Campos raíz
 

@@ -50,7 +50,7 @@ Eso permite reemplazar contenido sin perder el marcador original.
 
 ## Defaults de nombres
 
-Los nombres vienen de `NequiDataMindConfig`.
+Los nombres vienen de `DataProductsConfig`.
 
 Defaults actuales:
 

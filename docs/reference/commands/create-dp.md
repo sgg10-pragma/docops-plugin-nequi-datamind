@@ -8,7 +8,7 @@ Crea una página hija de Data Product, sube el asset de arquitectura, opcionalme
 
 Ver ejemplo real completo:
 
-- [`../../../src/nequi_datamind/resources/examples/create_dp_input.yaml`](../../../src/nequi_datamind/resources/examples/create_dp_input.yaml)
+- [`../../../src/data_products/resources/examples/create_dp_input.yaml`](../../../src/data_products/resources/examples/create_dp_input.yaml)
 
 ## Campos raíz
 

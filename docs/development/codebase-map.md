@@ -5,7 +5,7 @@ Esta guía describe dónde vive cada responsabilidad en el paquete actual.
 ## Vista general
 
 ```text
-src/nequi_datamind/
+src/data_products/
   __init__.py
   models/
   parser/
@@ -22,17 +22,17 @@ tests/
   plugin/
 ```
 
-## `src/nequi_datamind/__init__.py`
+## `src/data_products/__init__.py`
 
 Expone la clase pública del plugin:
 
-- `NequiDataMindPlugin`
+- `DataProductsPlugin`
 
 Ese export es importante porque el entrypoint del paquete apunta a:
 
-- `nequi_datamind:NequiDataMindPlugin`
+- `data_products:DataProductsPlugin`
 
-## `src/nequi_datamind/models/`
+## `src/data_products/models/`
 
 ### Responsabilidad
 
@@ -61,7 +61,7 @@ Definir contratos tipados y estables.
 - si agregas nuevos contratos de patch
 - si necesitas reexportar nuevos tipos públicos
 
-## `src/nequi_datamind/parser/`
+## `src/data_products/parser/`
 
 ### Responsabilidad
 
@@ -86,7 +86,7 @@ Entender y producir markdown estructurado.
 - si agregas un bloque managed nuevo
 - si cambia la semántica de patch sobre markdown existente
 
-## `src/nequi_datamind/rendering.py`
+## `src/data_products/rendering.py`
 
 ### Responsabilidad
 
@@ -98,7 +98,7 @@ Renderizar páginas nuevas desde templates y modelos.
 - si cambias cómo se serializa una fila de inventario
 - si agregas una sección inicial a la página de Data Product
 
-## `src/nequi_datamind/utils.py`
+## `src/data_products/utils.py`
 
 ### Responsabilidad
 
@@ -108,7 +108,7 @@ Actualmente contiene:
 
 - `PackageResourceProvider`
 
-## `src/nequi_datamind/plugin/`
+## `src/data_products/plugin/`
 
 ### Responsabilidad
 
@@ -141,7 +141,7 @@ Transformar config + input + contexto en `ChangeSet`.
 - si cambias el orden o la lógica de planificación
 - si introduces nuevos warnings/notes
 
-## `src/nequi_datamind/resources/`
+## `src/data_products/resources/`
 
 ### Responsabilidad
 
@@ -149,8 +149,8 @@ Empaquetar templates y ejemplos reales del plugin.
 
 ### Archivos actuales
 
-- `resources/templates/datamind-new-tribe-page.jinja`
-- `resources/templates/datamind-new-dp-page.jinja`
+- `resources/templates/dataproducts-new-tribe-page.jinja`
+- `resources/templates/dataproducts-new-dp-page.jinja`
 - `resources/examples/create_tribe_input.yaml`
 - `resources/examples/create_dp_input.yaml`
 - `resources/examples/update_dp_input.yaml`

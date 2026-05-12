@@ -6,8 +6,8 @@ El plugin empaqueta recursos internos para que pueda funcionar sin depender de a
 
 ### Templates
 
-- `resources/templates/datamind-new-tribe-page.jinja`
-- `resources/templates/datamind-new-dp-page.jinja`
+- `resources/templates/dataproducts-new-tribe-page.jinja`
+- `resources/templates/dataproducts-new-dp-page.jinja`
 
 ### Ejemplos
 
@@ -17,7 +17,7 @@ El plugin empaqueta recursos internos para que pueda funcionar sin depender de a
 
 ## Cómo se cargan
 
-La clase `PackageResourceProvider` usa `importlib.resources` para resolver archivos desde el paquete `nequi_datamind`.
+La clase `PackageResourceProvider` usa `importlib.resources` para resolver archivos desde el paquete `data_products`.
 
 Eso permite:
 
@@ -39,14 +39,14 @@ No se permite:
 
 La configuración apunta por defecto a:
 
-- `resources/templates/datamind-new-tribe-page.jinja`
-- `resources/templates/datamind-new-dp-page.jinja`
+- `resources/templates/dataproducts-new-tribe-page.jinja`
+- `resources/templates/dataproducts-new-dp-page.jinja`
 
 Eso significa que normalmente no necesitas cambiar nada para arrancar.
 
 ## Qué renderiza cada template
 
-### `datamind-new-tribe-page.jinja`
+### `dataproducts-new-tribe-page.jinja`
 
 Renderiza:
 
@@ -56,7 +56,7 @@ Renderiza:
 - tabla de referencia
 - bloque managed `inventory`
 
-### `datamind-new-dp-page.jinja`
+### `dataproducts-new-dp-page.jinja`
 
 Renderiza:
 
@@ -72,12 +72,12 @@ Renderiza:
 
 - mantén los nombres de bloques managed coherentes con la configuración
 - no elimines delimitadores `<!-- managed:... -->` si esperas que el plugin siga controlando esas secciones
-- si cambias nombres de bloques en templates, actualiza también `NequiDataMindConfig`
+- si cambias nombres de bloques en templates, actualiza también `DataProductsConfig`
 
 ## Links útiles
 
-- [`../../src/nequi_datamind/resources/templates/datamind-new-tribe-page.jinja`](../../src/nequi_datamind/resources/templates/datamind-new-tribe-page.jinja)
-- [`../../src/nequi_datamind/resources/templates/datamind-new-dp-page.jinja`](../../src/nequi_datamind/resources/templates/datamind-new-dp-page.jinja)
-- [`../../src/nequi_datamind/resources/examples/create_tribe_input.yaml`](../../src/nequi_datamind/resources/examples/create_tribe_input.yaml)
-- [`../../src/nequi_datamind/resources/examples/create_dp_input.yaml`](../../src/nequi_datamind/resources/examples/create_dp_input.yaml)
-- [`../../src/nequi_datamind/resources/examples/update_dp_input.yaml`](../../src/nequi_datamind/resources/examples/update_dp_input.yaml)
+- [`../../src/data_products/resources/templates/dataproducts-new-tribe-page.jinja`](../../src/data_products/resources/templates/dataproducts-new-tribe-page.jinja)
+- [`../../src/data_products/resources/templates/dataproducts-new-dp-page.jinja`](../../src/data_products/resources/templates/dataproducts-new-dp-page.jinja)
+- [`../../src/data_products/resources/examples/create_tribe_input.yaml`](../../src/data_products/resources/examples/create_tribe_input.yaml)
+- [`../../src/data_products/resources/examples/create_dp_input.yaml`](../../src/data_products/resources/examples/create_dp_input.yaml)
+- [`../../src/data_products/resources/examples/update_dp_input.yaml`](../../src/data_products/resources/examples/update_dp_input.yaml)

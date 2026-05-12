@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-A DocOps plugin (`nequi.datamind`) that automates DataMind documentation at Nequi. It registers as a `docops.plugins` entry point and implements three operations over Confluence-like Markdown pages: `create_tribe`, `create_dp`, and `update_dp`.
+A DocOps plugin (`data.products`) that automates DataProducts documentation. It registers as a `docops.plugins` entry point and implements three operations over Confluence-like Markdown pages: `create_tribe`, `create_dp`, and `update_dp`.
 
-The package is `docops-plugin-nequi-datamind` (PyPI name), the module is `nequi_datamind` (import name), and the plugin ID is `nequi.datamind` (entry point key).
+The package is `docops-plugin-data-products` (PyPI name), the module is `data_products` (import name), and the plugin ID is `data.products` (entry point key).
 
 ## Commands
 
@@ -26,10 +26,10 @@ poetry run pytest tests/rendering -q
 poetry run pytest tests/plugin/helpers/test_assets.py -q
 
 # Scan a repository for create_dp payload inference
-poetry run python skills/docops-plugin-nequi-datamind/scripts/scan_project_context.py --repo /path/to/project
+poetry run python skills/docops-plugin-data-products/scripts/scan_project_context.py --repo /path/to/project
 
 # Inspect current wiki page before building an update_dp patch
-poetry run python skills/docops-plugin-nequi-datamind/scripts/inspect_current_page.py --kind dp --input-file current-page.md
+poetry run python skills/docops-plugin-data-products/scripts/inspect_current_page.py --kind dp --input-file current-page.md
 ```
 
 No lint or type check tooling is configured.
@@ -51,7 +51,7 @@ Plugin (plugin/)          ← DocOps SDK integration, command dispatch, ChangeSe
 
 **Rendering** (`rendering.py`) renders Jinja templates from `resources/templates/` to produce new tribe and DP pages.
 
-**Plugin** (`plugin/`) is the DocOps integration layer. `entrypoint.py` implements `NequiDataMindPlugin`. `plans/` contains one module per command (`create_tribe.py`, `create_dp.py`, `update_dp.py`) plus a `registry.py` that maps command type to plan. `helpers/` contains `validation.py`, `links.py` (inventory link resolution), `assets.py` (arch diagram and `additional_info` asset planning), and `managed_blocks.py`.
+**Plugin** (`plugin/`) is the DocOps integration layer. `entrypoint.py` implements `DataProductsPlugin`. `plans/` contains one module per command (`create_tribe.py`, `create_dp.py`, `update_dp.py`) plus a `registry.py` that maps command type to plan. `helpers/` contains `validation.py`, `links.py` (inventory link resolution), `assets.py` (arch diagram and `additional_info` asset planning), and `managed_blocks.py`.
 
 ## Key domain concepts
 

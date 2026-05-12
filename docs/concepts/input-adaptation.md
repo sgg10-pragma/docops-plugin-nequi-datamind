@@ -7,7 +7,7 @@ Esta es la guía más importante si necesitas construir payloads correctos o ent
 El plugin no consume YAML de forma ad hoc. El flujo es tipado y sigue estas etapas:
 
 1. el host entrega un objeto crudo
-2. Pydantic lo valida contra `NequiDataMindInput`
+2. Pydantic lo valida contra `DataProductsInput`
 3. `command.type` selecciona el subtipo correcto de comando
 4. el plugin delega al plan correspondiente
 5. el plan adapta el comando a modelos, markdown y operaciones DocOps
@@ -22,7 +22,7 @@ command:
   ...
 ```
 
-Ese payload se valida contra `NequiDataMindInput`.
+Ese payload se valida contra `DataProductsInput`.
 
 Reglas relevantes:
 

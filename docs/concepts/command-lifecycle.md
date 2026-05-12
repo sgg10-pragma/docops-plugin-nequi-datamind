@@ -4,7 +4,7 @@ Esta página describe cómo un input termina convertido en operaciones de DocOps
 
 ## Punto de entrada
 
-La clase pública es `NequiDataMindPlugin` y vive en `src/nequi_datamind/plugin/entrypoint.py`.
+La clase pública es `DataProductsPlugin` y vive en `src/data_products/plugin/entrypoint.py`.
 
 El host de DocOps usa dos métodos principales:
 
@@ -20,14 +20,14 @@ El host de DocOps usa dos métodos principales:
 
 Eso transforma payloads crudos en:
 
-- `NequiDataMindConfig`
-- `NequiDataMindInput`
+- `DataProductsConfig`
+- `DataProductsInput`
 
 Si el input no coincide con los modelos, la ejecución falla antes de planear operaciones.
 
 ## Paso 2. Discriminación por `command.type`
 
-`NequiDataMindInput.command` usa un discriminador Pydantic basado en `type`.
+`DataProductsInput.command` usa un discriminador Pydantic basado en `type`.
 
 Valores soportados:
 
