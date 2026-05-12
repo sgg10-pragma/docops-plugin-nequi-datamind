@@ -1,12 +1,12 @@
 # Ciclo De Un Comando
 
-Esta página describe cómo un input termina convertido en operaciones de WikiOps.
+Esta página describe cómo un input termina convertido en operaciones de DocOps.
 
 ## Punto de entrada
 
 La clase pública es `NequiDataMindPlugin` y vive en `src/nequi_datamind/plugin/entrypoint.py`.
 
-El host de WikiOps usa dos métodos principales:
+El host de DocOps usa dos métodos principales:
 
 - `required_ref_aliases(plugin_config, input_data)`
 - `plan(ctx)`

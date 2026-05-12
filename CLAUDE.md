@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-A WikiOps plugin (`nequi.datamind`) that automates DataMind documentation at Nequi. It registers as a `wikiops.plugins` entry point and implements three operations over Confluence-like Markdown pages: `create_tribe`, `create_dp`, and `update_dp`.
+A DocOps plugin (`nequi.datamind`) that automates DataMind documentation at Nequi. It registers as a `docops.plugins` entry point and implements three operations over Confluence-like Markdown pages: `create_tribe`, `create_dp`, and `update_dp`.
 
-The package is `wikiops-plugin-nequi-datamind` (PyPI name), the module is `nequi_datamind` (import name), and the plugin ID is `nequi.datamind` (entry point key).
+The package is `docops-plugin-nequi-datamind` (PyPI name), the module is `nequi_datamind` (import name), and the plugin ID is `nequi.datamind` (entry point key).
 
 ## Commands
 
@@ -26,10 +26,10 @@ poetry run pytest tests/rendering -q
 poetry run pytest tests/plugin/helpers/test_assets.py -q
 
 # Scan a repository for create_dp payload inference
-poetry run python skills/wikiops-plugin-nequi-datamind/scripts/scan_project_context.py --repo /path/to/project
+poetry run python skills/docops-plugin-nequi-datamind/scripts/scan_project_context.py --repo /path/to/project
 
 # Inspect current wiki page before building an update_dp patch
-poetry run python skills/wikiops-plugin-nequi-datamind/scripts/inspect_current_page.py --kind dp --input-file current-page.md
+poetry run python skills/docops-plugin-nequi-datamind/scripts/inspect_current_page.py --kind dp --input-file current-page.md
 ```
 
 No lint or type check tooling is configured.
@@ -39,7 +39,7 @@ No lint or type check tooling is configured.
 The plugin is layered. Data flows top-to-bottom; parsing flows bottom-to-top.
 
 ```
-Plugin (plugin/)          ← WikiOps SDK integration, command dispatch, ChangeSet building
+Plugin (plugin/)          ← DocOps SDK integration, command dispatch, ChangeSet building
   └── Rendering (rendering.py) ← Jinja template rendering for new pages
   └── Parser (parser/)    ← Structured Markdown parsing, managed block extraction, patching
   └── Models (models/)    ← Pydantic v2 contracts: commands, config, content, patches, documents
@@ -51,11 +51,11 @@ Plugin (plugin/)          ← WikiOps SDK integration, command dispatch, ChangeS
 
 **Rendering** (`rendering.py`) renders Jinja templates from `resources/templates/` to produce new tribe and DP pages.
 
-**Plugin** (`plugin/`) is the WikiOps integration layer. `entrypoint.py` implements `NequiDataMindPlugin`. `plans/` contains one module per command (`create_tribe.py`, `create_dp.py`, `update_dp.py`) plus a `registry.py` that maps command type to plan. `helpers/` contains `validation.py`, `links.py` (inventory link resolution), `assets.py` (arch diagram and `additional_info` asset planning), and `managed_blocks.py`.
+**Plugin** (`plugin/`) is the DocOps integration layer. `entrypoint.py` implements `NequiDataMindPlugin`. `plans/` contains one module per command (`create_tribe.py`, `create_dp.py`, `update_dp.py`) plus a `registry.py` that maps command type to plan. `helpers/` contains `validation.py`, `links.py` (inventory link resolution), `assets.py` (arch diagram and `additional_info` asset planning), and `managed_blocks.py`.
 
 ## Key domain concepts
 
-**Managed blocks** — Sections inside Markdown pages delimited by `<!-- wikiops:managed ... -->` markers. The plugin reads, rewrites, or appends these blocks. `strict_managed_blocks` controls whether missing blocks are auto-appended or only warned.
+**Managed blocks** — Sections inside Markdown pages delimited by `<!-- managed:{name}:start -->` ... `<!-- managed:{name}:end -->` sentinels. The plugin reads, rewrites, or appends these blocks. `strict_managed_blocks` controls whether missing blocks are auto-appended or only warned.
 
 **`update_dp` is alias-driven** — It requires `dp_page_alias`, not a raw page path. If you only have a path, coordinate with the host to resolve an alias first.
 

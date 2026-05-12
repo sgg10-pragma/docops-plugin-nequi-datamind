@@ -10,7 +10,7 @@ El plugin no consume YAML de forma ad hoc. El flujo es tipado y sigue estas etap
 2. Pydantic lo valida contra `NequiDataMindInput`
 3. `command.type` selecciona el subtipo correcto de comando
 4. el plugin delega al plan correspondiente
-5. el plan adapta el comando a modelos, markdown y operaciones WikiOps
+5. el plan adapta el comando a modelos, markdown y operaciones DocOps
 
 ## Capa 1. Validación estructural
 

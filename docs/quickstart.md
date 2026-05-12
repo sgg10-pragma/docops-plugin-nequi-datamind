@@ -10,10 +10,10 @@ poetry install
 
 ## 2. Entender el entrypoint
 
-El paquete registra este plugin para WikiOps:
+El paquete registra este plugin para DocOps:
 
 ```toml
-[project.entry-points."wikiops.plugins"]
+[project.entry-points."docops.plugins"]
 "nequi.datamind" = "nequi_datamind:NequiDataMindPlugin"
 ```
 

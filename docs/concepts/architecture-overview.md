@@ -8,7 +8,7 @@ La intención del paquete es separar:
 
 - contratos de entrada y salida
 - parsing y rendering de Markdown
-- planificación de operaciones WikiOps
+- planificación de operaciones DocOps
 - recursos empaquetados
 
 Esto permite razonar mejor sobre qué parte valida, cuál transforma y cuál decide las operaciones finales.
@@ -73,7 +73,7 @@ Responsabilidad:
 
 ### `src/nequi_datamind/plugin/`
 
-Es la capa de planificación de WikiOps.
+Es la capa de planificación de DocOps.
 
 Submódulos relevantes:
 

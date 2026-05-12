@@ -1,6 +1,6 @@
-# wikiops-plugin-nequi-datamind
+# docops-plugin-nequi-datamind
 
-Plugin de WikiOps para automatizar la documentación de DataMind en Nequi.
+Plugin de DocOps para automatizar la documentación de DataMind en Nequi.
 
 El plugin trabaja sobre páginas Markdown y bloques managed para:
 
@@ -24,7 +24,7 @@ El plugin estandariza tres flujos:
 
 - Python `>=3.10,<4.0`
 - Poetry
-- `wikiops-sdk >=1.1.0,<2.0.0`
+- `docops-sdk >=1.0.0,<2.0.0`
 
 ## Instalación
 
@@ -42,7 +42,7 @@ Con `pip`:
 
 ```bash
 python -m pip install \
-  "wikiops-plugin-nequi-datamind @ git+ssh://git@github.com/segrand_nequi/wikiops-plugin-nequi-datamind.git@main"
+  "docops-plugin-nequi-datamind @ git+ssh://git@github.com/somospragma/docops-plugin-nequi-datamind.git@main"
 ```
 
 Con Poetry 2 en `pyproject.toml`:
@@ -50,7 +50,7 @@ Con Poetry 2 en `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-  "wikiops-plugin-nequi-datamind @ git+ssh://git@github.com/segrand_nequi/wikiops-plugin-nequi-datamind.git@main",
+  "docops-plugin-nequi-datamind @ git+ssh://git@github.com/somospragma/docops-plugin-nequi-datamind.git@main",
 ]
 ```
 
@@ -63,7 +63,7 @@ poetry install
 Si prefieres agregarlo por comando:
 
 ```bash
-poetry add "git+ssh://git@github.com/segrand_nequi/wikiops-plugin-nequi-datamind.git#main"
+poetry add "git+ssh://git@github.com/somospragma/docops-plugin-nequi-datamind.git#main"
 ```
 
 Notas:
@@ -71,10 +71,10 @@ Notas:
 - reemplaza `main` por un tag o commit si quieres una instalación reproducible
 - si tu entorno no usa SSH, configura credenciales Git para GitHub y cambia la URL a `git+https://...`
 
-El paquete expone el entrypoint de WikiOps:
+El paquete expone el entrypoint de DocOps:
 
 ```toml
-[project.entry-points."wikiops.plugins"]
+[project.entry-points."docops.plugins"]
 "nequi.datamind" = "nequi_datamind:NequiDataMindPlugin"
 ```
 
